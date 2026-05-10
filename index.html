@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 1학기 중간고사 시험지 분석 | 클라디수학학원</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap');
+
+:root {
+  --bg:#f2f1ed;
+  --surface:#ffffff;
+  --surface2:#f8f7f4;
+  --border:#e2ddd5;
+  --text:#16140f;
+  --text2:#4a443a;
+  --text3:#8a8278;
+  --navy:#1a2e45;
+  --navy2:#243d5c;
+  --navy3:#2f5080;
+  --gold:#b8860b;
+  --gold2:#d4a017;
+  --gold3:#f0c040;
+  --red:#c0392b;
+  --green:#1a6b3c;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 2px 20px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 48px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;}
+
+/* ── APP SHELL ── */
+.app-shell{display:flex;flex-direction:column;min-height:100vh;}
+
+/* ── TOP NAV ── */
+.top-nav{background:var(--navy);display:flex;align-items:center;padding:0 32px;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.nav-logo{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:-.3px;}
+.nav-logo span{color:var(--gold3);margin-left:2px;}
+.nav-year{font-size:12px;color:rgba(255,255,255,.5);margin-left:16px;border-left:1px solid rgba(255,255,255,.15);padding-left:16px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);border-radius:6px;padding:6px 14px;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;}
+.nav-btn:hover{background:rgba(255,255,255,.16);}
+.nav-btn.active{background:var(--gold2);border-color:var(--gold2);color:#fff;font-weight:700;}
+
+/* ── HERO ── */
+.hero{background:var(--navy);color:#fff;padding:64px 32px 80px;position:relative;overflow:hidden;}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%,rgba(47,80,128,.45) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%,rgba(184,134,11,.12) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+  position:absolute;inset:0;opacity:.04;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,1) 0,rgba(255,255,255,1) 1px,transparent 1px,transparent 80px),
+             repeating-linear-gradient(90deg,rgba(255,255,255,1) 0,rgba(255,255,255,1) 1px,transparent 1px,transparent 80px);
+}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3);margin-bottom:20px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:24px;height:1px;background:var(--gold3);opacity:.6;}
+.hero-title{font-family:'Noto Serif KR',serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.25;letter-spacing:-1px;margin-bottom:16px;}
+.hero-title .accent{color:var(--gold3);}
+.hero-subtitle{font-size:15px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.7;margin-bottom:40px;}
+.hero-kpi{display:flex;gap:32px;flex-wrap:wrap;}
+.kpi-item{text-align:center;}
+.kpi-num{font-family:'Noto Serif KR',serif;font-size:36px;font-weight:700;color:var(--gold3);line-height:1;}
+.kpi-label{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ── GRADE TABS ── */
+.grade-tabs{background:var(--navy2);display:flex;padding:0 32px;border-bottom:1px solid rgba(255,255,255,.08);}
+.grade-tab{padding:14px 24px;font-size:14px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;letter-spacing:.3px;}
+.grade-tab:hover{color:rgba(255,255,255,.8);}
+.grade-tab.active{color:#fff;border-bottom-color:var(--gold3);}
+
+/* ── MAIN LAYOUT ── */
+.main-layout{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0;}
+
+/* ── MOBILE: 탭 전환 구조 ── */
+@media(max-width:900px){
+  .main-layout{
+    display:block;
+    position:relative;
+  }
+  /* 사이드바: 전체 너비 패널 (숨김 기본) */
+  .sidebar{
+    position:fixed;top:0;left:0;right:0;bottom:0;
+    width:100%;height:100%;
+    z-index:200;
+    border-right:none;
+    transform:translateX(-100%);
+    transition:transform .28s cubic-bezier(.4,0,.2,1);
+    overflow-y:auto;
+  }
+  .sidebar.mobile-open{
+    transform:translateX(0);
+  }
+  /* 디테일 패널: 전체 */
+  .detail{
+    min-height:calc(100vh - 56px - 48px - 42px);
+  }
+  .detail-inner{
+    padding:16px 16px 80px;
+    max-width:100%;
+  }
+  /* 모바일 바텀 툴바 */
+  .mobile-toolbar{
+    display:flex;
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--navy);
+    z-index:150;
+    height:56px;
+    box-shadow:0 -2px 12px rgba(0,0,0,.2);
+  }
+  .mobile-toolbar button{
+    flex:1;border:none;background:transparent;
+    color:rgba(255,255,255,.7);
+    font-family:inherit;font-size:11px;font-weight:500;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;cursor:pointer;padding:0;
+    border-right:1px solid rgba(255,255,255,.08);
+    transition:all .15s;
+  }
+  .mobile-toolbar button:last-child{border-right:none;}
+  .mobile-toolbar button.active{
+    color:#fff;background:rgba(255,255,255,.1);
+  }
+  .mobile-toolbar button .tb-icon{font-size:18px;}
+  .mobile-toolbar button .tb-label{font-size:10px;}
+  /* 모바일 사이드바 닫기 버튼 */
+  .mobile-sidebar-close{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;background:var(--navy);color:#fff;
+    font-size:14px;font-weight:600;
+    position:sticky;top:0;z-index:10;
+  }
+  .mobile-sidebar-close button{
+    background:rgba(255,255,255,.15);border:none;
+    color:#fff;border-radius:6px;padding:6px 12px;
+    font-family:inherit;font-size:12px;cursor:pointer;
+  }
+  /* 모바일: 오버레이 배경 */
+  .mobile-overlay{
+    display:none;
+    position:fixed;inset:0;background:rgba(0,0,0,.45);
+    z-index:199;
+  }
+  .mobile-overlay.active{display:block;}
+  /* 히어로 패딩 축소 */
+  .hero{padding:36px 20px 48px;}
+  .hero-title{font-size:26px;}
+  .hero-kpi{gap:20px;}
+  .kpi-num{font-size:28px;}
+  /* 학교 카드 모바일 최적화 */
+  .sc-header{padding:20px;}
+  .sc-name{font-size:22px;}
+  .sc-stats{gap:14px;}
+  .sc-stat-num{font-size:22px;}
+  .sec-body{padding:14px;}
+  /* 비교 모드 모바일 */
+  .compare-grid{grid-template-columns:1fr;}
+  .cmp-col:first-child .cmp-body{border-right:none;}
+  .cmp-col:first-child .cmp-bar-section{border-right:none;}
+  /* 피처탭 모바일 */
+  .feature-tabs{padding:8px 12px 0;gap:4px;}
+  .ftab{padding:6px 10px;font-size:11px;}
+  /* grade tabs 모바일 */
+  .grade-tab{padding:10px 14px;font-size:13px;}
+  .top-nav{padding:0 16px;}
+  /* 테이블 모바일 */
+  .detail-inner .table-wrap,.detail-inner .q-wrap,.detail-inner .sp-matrix-wrap{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+/* 데스크탑: 모바일 전용 요소 숨김 */
+@media(min-width:901px){
+  .mobile-toolbar{display:none !important;}
+  .mobile-sidebar-close{display:none !important;}
+  .mobile-overlay{display:none !important;}
+}
+
+
+/* ── SCHOOL SIDEBAR ── */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px);}
+.sidebar-head{padding:20px 20px 12px;border-bottom:1px solid var(--border);background:var(--surface2);}
+.sidebar-head h3{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;}
+.sidebar-head p{font-size:11px;color:var(--text3);margin-top:3px;}
+.sidebar-section{padding:8px 0;}
+.sidebar-section-label{
+  padding:8px 20px 4px;
+  font-size:10px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:1px;
+}
+.school-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;cursor:pointer;
+  border-left:3px solid transparent;
+  transition:all .15s;
+}
+.school-item:hover{background:var(--surface2);border-left-color:var(--border);}
+.school-item.active{background:#eef3f9;border-left-color:var(--navy3);}
+.school-item .si-rank{
+  font-size:10px;font-weight:700;min-width:20px;height:20px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--border);color:var(--text3);
+}
+.school-item.active .si-rank{background:var(--navy3);color:#fff;}
+.school-item .si-name{font-size:13px;font-weight:600;color:var(--text);flex:1;line-height:1.3;}
+.school-item .si-sub{font-size:10px;color:var(--text3);}
+.school-item .si-diff{
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;
+}
+.school-item .si-date{font-size:10px;color:var(--text3);}
+
+/* Difficulty color pills */
+.lvl-최상{background:#ede7f6;color:#6a1b9a;}
+.lvl-상{background:#fce4ec;color:#c62828;}
+.lvl-중상{background:#fff3e0;color:#e65100;}
+.lvl-중{background:#e8f5e9;color:#2e7d32;}
+.lvl-중하{background:#e3f2fd;color:#1565c0;}
+
+/* ── DETAIL PANEL ── */
+.detail{overflow-y:auto;background:var(--bg);}
+.detail-inner{padding:28px 32px 60px;max-width:900px;}
+
+/* Detail welcome */
+.detail-welcome{
+  background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);padding:48px 40px;
+  text-align:center;margin-top:0;
+}
+.detail-welcome .dw-icon{font-size:40px;margin-bottom:16px;}
+.detail-welcome h2{font-family:'Noto Serif KR',serif;font-size:22px;color:var(--navy);margin-bottom:10px;}
+.detail-welcome p{font-size:14px;color:var(--text3);line-height:1.7;}
+
+/* School card */
+.school-card{background:var(--navy);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow-lg);}
+.sc-header{padding:28px 32px 24px;}
+.sc-grade-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,.8);
+  margin-bottom:12px;font-weight:500;
+}
+.sc-name{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:4px;}
+.sc-subject{font-size:15px;color:var(--gold3);font-weight:500;margin-bottom:20px;}
+.sc-stats{display:flex;gap:24px;flex-wrap:wrap;}
+.sc-stat{text-align:center;}
+.sc-stat-num{font-size:28px;font-weight:700;color:var(--gold3);}
+.sc-stat-lbl{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.sc-scope{background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.08);padding:14px 32px;font-size:12.5px;color:rgba(255,255,255,.65);}
+.sc-scope strong{color:var(--gold3);}
+
+/* Sections */
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.sec-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--surface2);}
+.sec-icon{width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--gold3);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.sec-title{font-size:14px;font-weight:700;color:var(--navy);}
+.sec-body{padding:20px;}
+
+/* Q table */
+.q-wrap{overflow-x:auto;}
+table.qt{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.qt th{background:#f0f4f8;color:var(--text2);font-weight:600;padding:9px 10px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap;}
+table.qt td{padding:8px 10px;border-bottom:1px solid #f0ece6;vertical-align:middle;}
+table.qt tr.sp-row td{background:#fffcf0;}
+table.qt tr:hover td{background:#f8f9fc;}
+.db{display:inline-block;padding:2px 7px;border-radius:8px;font-size:11px;font-weight:600;}
+.diff-하{background:#e8f5e9;color:#2e7d32;}
+.diff-중하{background:#e3f2fd;color:#1565c0;}
+.diff-중{background:#fff3e0;color:#e65100;}
+.diff-중상{background:#fce4ec;color:#c62828;}
+.diff-상{background:#ede7f6;color:#6a1b9a;}
+.type-b{background:#e3f2fd;color:#1565c0;padding:2px 7px;border-radius:8px;font-size:11px;}
+.sp-b{background:#fff3cd;color:#856404;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;}
+
+/* Charts */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.charts-row{grid-template-columns:1fr;}}
+.chart-box{background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);padding:18px;}
+.chart-title{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:14px;letter-spacing:.3px;}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.bar-lbl{font-size:11.5px;color:var(--text2);min-width:52px;}
+.bar-track{flex:1;background:#e8e4db;border-radius:4px;height:20px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:7px;font-size:11px;font-weight:700;color:#fff;min-width:28px;transition:width .5s ease;}
+.bar-cnt{font-size:11px;color:var(--text3);min-width:30px;text-align:right;}
+.unit-lbl{font-size:11px;color:var(--text2);min-width:110px;line-height:1.3;}
+
+/* Comments */
+.comment-list{list-style:none;}
+.comment-list li{padding:11px 15px 11px 14px;border-radius:var(--radius-sm);margin-bottom:8px;background:var(--surface2);border-left:3px solid var(--border);font-size:13px;color:var(--text2);line-height:1.65;}
+.comment-list li:nth-child(1){border-left-color:var(--navy);}
+.comment-list li:nth-child(2){border-left-color:var(--gold);}
+.comment-list li:nth-child(3){border-left-color:var(--green);}
+.comment-list li:nth-child(4){border-left-color:#c62828;}
+.comment-list li:nth-child(5){border-left-color:#7b1fa2;}
+
+/* Connections */
+.conn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.conn-card{background:#fffdf0;border:1px solid #e8d87a;border-radius:var(--radius-sm);padding:14px 16px;}
+.conn-exam{font-size:11px;font-weight:700;color:var(--gold);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.conn-desc{font-size:13px;color:var(--text);margin-bottom:7px;font-weight:500;}
+.conn-ref{font-size:11.5px;color:var(--text3);display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;}
+.conn-ref .sp-tag{background:#fff3cd;color:#856404;border-radius:4px;padding:1px 6px;font-weight:700;font-size:11px;}
+
+/* Difficulty overview card on welcome */
+.diff-overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;}
+@media(max-width:640px){.diff-overview-grid{grid-template-columns:1fr;}}
+.dov-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px;}
+.dov-grade{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;}
+.dov-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.dov-row:last-child{border-bottom:none;}
+.dov-row:hover{opacity:.8;}
+.dov-school{font-size:12.5px;font-weight:600;color:var(--text);}
+.dov-sub{font-size:10px;color:var(--text3);}
+.dov-pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+
+
+/* ── SEARCH ── */
+.search-wrap{padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface);}
+.search-input{
+  width:100%;padding:9px 12px 9px 34px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-family:inherit;font-size:13px;color:var(--text);background:var(--surface2);
+  outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a8278' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:10px center;
+}
+.search-input:focus{border-color:var(--navy3);}
+.search-input::placeholder{color:var(--text3);}
+.no-result{padding:20px;text-align:center;font-size:12px;color:var(--text3);}
+.main-search-wrap{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:14px 20px;
+  margin-bottom:20px;box-shadow:var(--shadow);
+}
+.main-search-icon{font-size:18px;opacity:.5;}
+.main-search-input{
+  flex:1;border:none;outline:none;
+  font-family:inherit;font-size:15px;color:var(--text);background:transparent;
+}
+.main-search-input::placeholder{color:var(--text3);}
+.main-search-clear{
+  background:var(--border);border:none;border-radius:50%;
+  width:22px;height:22px;cursor:pointer;font-size:12px;
+  display:none;align-items:center;justify-content:center;color:var(--text2);
+}
+.main-search-clear.visible{display:flex;}
+.highlight{background:#fff3cd;border-radius:2px;padding:0 1px;}
+
+
+/* ── FEATURE TABS (단원/난이도/비교/수만프) ── */
+.feature-tabs{display:flex;gap:6px;padding:12px 16px 0;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.ftab{padding:7px 14px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer;border:1.5px solid var(--border);border-radius:20px;background:var(--surface2);transition:all .15s;white-space:nowrap;}
+.ftab:hover{color:var(--text2);border-color:var(--navy3);}
+.ftab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* ── COMPARE MODE ── */
+.compare-banner{background:#eef3f9;border:1.5px solid #b8cfe0;border-radius:var(--radius-sm);padding:10px 16px;font-size:12.5px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.compare-banner strong{font-weight:700;}
+.cmp-clear{margin-left:auto;background:var(--navy);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.cmp-col{padding:0;}
+.cmp-header{background:var(--navy);color:#fff;padding:14px 18px;}
+.cmp-school-name{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;}
+.cmp-school-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.cmp-col:first-child .cmp-header{border-right:1px solid rgba(255,255,255,.15);}
+.cmp-body{padding:16px 18px;background:var(--surface);}
+.cmp-col:first-child .cmp-body{border-right:1px solid var(--border);}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+.cmp-row:last-child{border-bottom:none;}
+.cmp-key{color:var(--text3);font-size:11.5px;}
+.cmp-val{font-weight:600;}
+.cmp-win{color:var(--green);}
+.cmp-lose{color:#c62828;}
+.cmp-diff-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.cmp-bar-section{padding:16px 18px;background:var(--surface2);border-top:1px solid var(--border);}
+.cmp-col:first-child .cmp-bar-section{border-right:1px solid var(--border);}
+.cmp-bar-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+
+/* ── SUMANPEU MATRIX ── */
+.sp-matrix-wrap{overflow-x:auto;}
+.sp-matrix{border-collapse:collapse;font-size:11.5px;width:100%;}
+.sp-matrix th{background:#f0f4f8;padding:7px 10px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap;font-size:11px;color:var(--text2);}
+.sp-matrix td{padding:6px 10px;border-bottom:1px solid #f0ece6;vertical-align:middle;}
+.sp-matrix tr:hover td{background:#f8f9fc;}
+.sp-dot{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;font-size:10px;font-weight:700;padding:0 5px;}
+.sp-dot.has{background:#fff3cd;color:#856404;}
+.sp-dot.none{color:var(--text3);}
+.sp-total-badge{background:var(--navy);color:#fff;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700;}
+
+/* ── UNIT FILTER ── */
+.unit-filter-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.unit-chip{padding:5px 12px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface2);color:var(--text2);transition:all .15s;}
+.unit-chip:hover{border-color:var(--navy3);}
+.unit-chip.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.unit-q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden;}
+.unit-q-card-head{padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:12px;}
+.unit-q-card-body{padding:10px 14px;font-size:12.5px;color:var(--text2);}
+
+/* ── DIFF FILTER ── */
+.diff-filter-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.diff-chip{padding:6px 16px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;border:2px solid transparent;opacity:.65;transition:all .15s;}
+.diff-chip:hover{opacity:.9;}
+.diff-chip.active{opacity:1;border-color:var(--text);}
+.diff-하-chip{background:#e8f5e9;color:#2e7d32;}
+.diff-중하-chip{background:#e3f2fd;color:#1565c0;}
+.diff-중-chip{background:#fff3e0;color:#e65100;}
+.diff-중상-chip{background:#fce4ec;color:#c62828;}
+.diff-상-chip{background:#ede7f6;color:#6a1b9a;}
+.diff-q-row{display:grid;grid-template-columns:36px 80px 1fr 90px 80px;gap:8px;align-items:start;padding:9px 14px;border-bottom:1px solid var(--border);font-size:12.5px;}
+.diff-q-row:last-child{border-bottom:none;}
+.diff-q-row:hover{background:#f8f9fc;}
+.diff-section-head{background:var(--surface2);padding:8px 14px;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);}
+
+
+/* ── DIFF EDIT ── */
+.diff-edit-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:transparent;border:1.5px dashed var(--border);
+  border-radius:8px;padding:3px 8px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:600;
+  transition:all .15s;
+}
+.diff-edit-btn:hover{border-color:var(--navy3);background:#f0f4f8;}
+.edit-mode-on .diff-edit-btn{
+  border-style:solid;border-color:var(--navy3);background:#eef3f9;
+}
+.diff-popup{
+  position:fixed;z-index:500;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.18);
+  padding:12px;display:flex;flex-direction:column;gap:6px;min-width:130px;
+}
+.diff-popup-title{
+  font-size:10px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.6px;
+  padding-bottom:6px;border-bottom:1px solid var(--border);margin-bottom:2px;
+}
+.diff-opt{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:6px;cursor:pointer;
+  border:none;background:transparent;width:100%;font-family:inherit;
+  font-size:12.5px;font-weight:600;transition:background .1s;
+  text-align:left;
+}
+.diff-opt:hover{background:var(--surface2);}
+.diff-opt.selected{background:#eef3f9;}
+.diff-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.edit-toggle-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 20px;background:#fff8e1;border-bottom:1px solid #f0e090;
+  font-size:12.5px;
+}
+.edit-toggle-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--navy);color:#fff;border:none;border-radius:6px;
+  padding:6px 14px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.edit-toggle-btn.active{background:var(--gold);}
+.edit-hint{color:var(--text3);font-size:12px;}
+.edit-badge{
+  background:#fff3cd;color:#856404;border-radius:10px;
+  padding:2px 8px;font-size:11px;font-weight:700;
+}
+.edit-save-btn{
+  margin-left:auto;background:#2a7a4e;color:#fff;border:none;
+  border-radius:6px;padding:6px 14px;font-family:inherit;
+  font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;
+}
+.edit-reset-btn{
+  background:transparent;color:var(--text3);border:1px solid var(--border);
+  border-radius:6px;padding:5px 10px;font-family:inherit;
+  font-size:11px;cursor:pointer;
+}
+.diff-edited{outline:2px solid #f0c040;outline-offset:1px;border-radius:8px;}
+
+/* Print */
+@media print{
+  .top-nav,.grade-tabs,.sidebar,.nav-right{display:none!important;}
+  .main-layout{grid-template-columns:1fr!important;}
+  .detail-inner{padding:0;max-width:100%;}
+  .sc-header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+<nav class="top-nav">
+  <div class="nav-logo">클라디<span>수학</span>학원</div>
+  <div class="nav-year">2026학년도 1학기 중간고사 분석</div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="window.print()">🖨️ 인쇄</button>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Exam Analysis Report</div>
+    <h1 class="hero-title">2026학년도 1학기<br><span class="accent">중간고사 시험지 분석</span></h1>
+    <p class="hero-subtitle">중학교 2·3학년 및 고1 공통수학 전 과목을 대상으로 출제 단원, 난이도 분포, 유형별 특징, 수만프 연계 문항을 종합 분석하였습니다.</p>
+    <div class="hero-kpi">
+      <div class="kpi-item"><div class="kpi-num">27</div><div class="kpi-label">분석 시험지</div></div>
+      <div class="kpi-item"><div class="kpi-num">17</div><div class="kpi-label">참여 중학교</div></div>
+      <div class="kpi-item"><div class="kpi-num">10</div><div class="kpi-label">참여 고등학교</div></div>
+      <div class="kpi-item"><div class="kpi-num">수만프</div><div class="kpi-label">연계 분석</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="grade-tabs">
+  <div class="grade-tab active" id="tab-중3" onclick="setGrade('중3')">중3 수학</div>
+  <div class="grade-tab" id="tab-중2" onclick="setGrade('중2')">중2 수학</div>
+  <div class="grade-tab" id="tab-고1" onclick="setGrade('고1')">고1 공통수학</div>
+</div>
+
+<div class="feature-tabs" id="feature-tabs">
+  <div class="ftab active" id="ftab-overview" onclick="setFeature('overview')">📊 학교 비교표</div>
+  <div class="ftab" id="ftab-compare" onclick="setFeature('compare')">⚖️ 학교 비교 모드</div>
+  <div class="ftab" id="ftab-sumanpeu" onclick="setFeature('sumanpeu')">📗 수만프 연계 현황</div>
+  <div class="ftab" id="ftab-unit" onclick="setFeature('unit')">📚 단원별 문항 보기</div>
+  <div class="ftab" id="ftab-diff" onclick="setFeature('diff')">⭐ 난이도별 문항 보기</div>
+</div>
+
+<div class="main-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="mobile-sidebar-close">
+      <span id="mobile-sidebar-title">중3 학교 목록</span>
+      <button onclick="closeMobileSidebar()">✕ 닫기</button>
+    </div>
+    <div class="sidebar-head">
+      <h3 id="sidebar-grade-label">중3 · 난이도순</h3>
+      <p id="sidebar-count"></p>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" id="sidebarSearch" type="text" placeholder="학교 이름 검색…" oninput="onSidebarSearch(this.value)">
+    </div>
+    <div id="school-list"></div>
+  </aside>
+
+  <div class="detail">
+    <div class="detail-inner" id="detail"></div>
+  </div>
+</div>
+
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileSidebar()"></div>
+<div class="mobile-toolbar" id="mobile-toolbar">
+  <button id="mtb-list" onclick="openMobileSidebar()" class="active">
+    <span class="tb-icon">🏫</span><span class="tb-label">학교 목록</span>
+  </button>
+  <button id="mtb-overview" onclick="mobileSwitchFeature('overview')">
+    <span class="tb-icon">📊</span><span class="tb-label">비교표</span>
+  </button>
+  <button id="mtb-sumanpeu" onclick="mobileSwitchFeature('sumanpeu')">
+    <span class="tb-icon">📗</span><span class="tb-label">수만프</span>
+  </button>
+  <button id="mtb-unit" onclick="mobileSwitchFeature('unit')">
+    <span class="tb-icon">📚</span><span class="tb-label">단원별</span>
+  </button>
+  <button id="mtb-diff" onclick="mobileSwitchFeature('diff')">
+    <span class="tb-icon">⭐</span><span class="tb-label">난이도별</span>
+  </button>
+</div>
+
+</div>
+
+<script>
+
+/* ─── DATA ─── */
+
+// ═══ 파트1: 중3 학교 데이터 ═══
+
+const SCHOOL_DATA = {};
+
+// ─── 중3 원촌중학교 ───
+SCHOOL_DATA["중3_원촌중학교"] = {
+  school:"원촌중학교", grade:"중3", subject:"수학", examDate:"4월 30일", pagesInFile:"1~5",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:23, mcCount:23, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"√3×√(-2)²÷3√3의 값",sumanpeu:"수만프 중3 1회"},
+    {num:"2",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"2√8-3√2+√32의 값",sumanpeu:"수만프 중3 1회"},
+    {num:"3",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"추론형",desc:"-√13보다 크고 7√2보다 작은 정수의 개수",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"개념확인형",desc:"양의 실수 a에 대해 항상 옳은 것",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"제곱근표로 √0.872의 값 구하기",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4.5,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"조건 만족하는 옳지 않은 것 찾기",sumanpeu:"수만프 중3 2회"},
+    {num:"7",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"인수분해 공식 적용",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중하",qType:"계산형",desc:"인수분해 올바른 것 고르기",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"도형 넓이 인수분해 응용",sumanpeu:"수만프 중3 1회"},
+    {num:"10",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"인수분해 활용 계산",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"무리수 포함 조건 추론",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"공통인수 인수분해",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"완전제곱식 인수분해",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"합차공식 인수분해",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 계산 적용",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"인수분해 활용 도형",sumanpeu:"수만프 중3 2회"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"인수분해 복합 응용",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"인수분해 조건 추론",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"추론형",desc:"인수분해 적절하지 않은 것",sumanpeu:"수만프 중3 3회"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"전개식 계수 조건 복합",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"연속 두 짝수 곱 응용",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"두 정사각형 넓이 조건",sumanpeu:"부교재 유사"},
+    {num:"23",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"응용형",desc:"막대 6개 붙여 직사각형 둘레",sumanpeu:"부교재 유사"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:8,color:"#3949ab"},{name:"다항식의 인수분해",count:15,color:"#1565c0"}],
+  diffStats:[{label:"하",count:3,color:"#4caf50"},{label:"중하",count:2,color:"#8bc34a"},{label:"중",count:11,color:"#ff9800"},{label:"중상",count:5,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "전체 23문항 모두 선택형으로 구성되었으며, 제곱근과 실수, 다항식의 인수분해 두 단원에서 출제되었다.",
+    "인수분해 단원이 15문항(65%)으로 압도적 비중을 차지하며 공식의 정확한 적용과 다양한 응용 능력을 요구한다.",
+    "제곱근 단원에서는 근호 계산, 실수의 성질, 제곱근표 활용 등 기본~중급 수준의 문항이 출제되었다.",
+    "인수분해 도형 응용 문항과 조건 추론형 문항에서 중상~상 난이도 문항이 집중되었다.",
+    "수만프 중3 1~3회 문제와 유사한 문항이 4문항 이상 출제되어 수만프 연계율이 높다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"√3×√(-2)²÷3√3 계산",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"제곱근 혼합 계산 문제"},
+    {examNum:"2번",desc:"2√8-3√2+√32 계산",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"근호 동류항 계산 문제"},
+    {examNum:"6번",desc:"제곱근 성질 옳지 않은 것",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"제곱근 개념 확인 문제"},
+    {examNum:"9번",desc:"도형 넓이 인수분해 응용",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"인수분해 도형 응용"},
+    {examNum:"16번",desc:"인수분해 활용 도형",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"인수분해 도형 면적 활용"},
+    {examNum:"19번",desc:"인수분해 적절하지 않은 것",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"인수분해 오류 찾기"},
+  ],
+};
+
+// ─── 중3 서초중학교 ───
+SCHOOL_DATA["중3_서초중학교"] = {
+  school:"서초중학교", grade:"중3", subject:"수학", examDate:"4월 29일", pagesInFile:"6~16",
+  scope:"제곱근과 실수 + 다항식의 인수분해 + 이차방정식",
+  totalQ:26, mcCount:26, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"제곱근에 관한 설명 중 옳은 것",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"두 수의 대소 관계 옳지 않은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"근호 포함 계산 결과 맞는 것",sumanpeu:"수만프 중3 1회"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"추론형",desc:"√49-x² 정수가 되도록 하는 x값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"개념확인형",desc:"실수 분류 관련 설명 옳지 않은 것 모두",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"a=√2, b=√5일 때 식 간단히",sumanpeu:"수만프 중3 2회"},
+    {num:"7",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"개념확인형",desc:"인수분해 바르게 된 것",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"(2√54-√24)÷√2-6/√3 간단히",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"x=3+2√2, y=3-2√2일 때 x²-y²",sumanpeu:"수만프 중3 1회"},
+    {num:"10",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"도형 넓이 인수분해 응용",sumanpeu:"부교재 유사"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"수직선 위 정사각형 AB=AQ PQ 길이",sumanpeu:"부교재 유사"},
+    {num:"12",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"무리수 제일 큰 수 가장 작은 수 차",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:3,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"(a+8)² 전개",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"직사각형 A·정사각형 B 넓이 같을 때 a값",sumanpeu:"부교재 유사"},
+    {num:"15",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"네 수 a,b,c,d 대소관계 옳은 것",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"A, B 조건에서 a-b 값",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"복합형",desc:"a²(1-a) 인수가 아닌 것",sumanpeu:"수만프 중3 3회"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"x²-(m-5)x+49 완전제곱식 상수 m의 합",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 바르게 된 것",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"중상",qType:"복합형",desc:"a<b<c인 세 자연수 조건에서 a²+b²+c²",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"√(9x²+18x+9)의 정수·소수 부분 포함 식",sumanpeu:"수만프 중3 3회"},
+    {num:"22",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"추론형",desc:"100이하 자연수 조건에서 b-a 최솟값·최댓값 합",sumanpeu:"-"},
+    {num:"23",type:"선택형",score:1.6,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"두 다항식 공통인수",sumanpeu:"-"},
+    {num:"24",type:"선택형",score:1.6,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"직사각형에서 직사각형 잘라낸 나머지 넓이",sumanpeu:"-"},
+    {num:"25",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"2x<y<6a일 때 식 간단히",sumanpeu:"-"},
+    {num:"26",type:"선택형",score:1.6,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"원뿔대 부피 조건에서 빗면 길이",sumanpeu:"부교재 유사"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:14,color:"#3949ab"},{name:"다항식의 인수분해",count:12,color:"#1565c0"}],
+  diffStats:[{label:"하",count:4,color:"#4caf50"},{label:"중하",count:2,color:"#8bc34a"},{label:"중",count:12,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "전체 26문항 선택형으로 구성, 제곱근과 실수(14문항)·인수분해(12문항)가 균형 있게 출제되었다.",
+    "배점이 3점, 4점, 1.6점으로 혼합되어 있으며 21~26번이 1.6점의 단편 문항 형태로 구성되었다.",
+    "제곱근 계산과 실수 대소 비교 문항이 다수 출제되었으며 도형 응용 문항도 포함되었다.",
+    "난이도는 하~중 수준이 다수를 차지하나, 정수/소수 부분 응용 및 100이하 자연수 조건 문항에서 상 난이도가 확인된다.",
+    "수만프 중3 1~3회와 유사한 문항 4개가 확인되었으며, 부교재 연계 문항도 3개 이상이다.",
+  ],
+  connections:[
+    {examNum:"3번",desc:"근호 포함 혼합 계산",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"제곱근 계산 유형"},
+    {examNum:"6번",desc:"a=√2, b=√5 식 간단히",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"무리수 대입 계산"},
+    {examNum:"9번",desc:"x=3+2√2, y=3-2√2 식 계산",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"켤레무리수 활용"},
+    {examNum:"17번",desc:"인수분해 인수가 아닌 것",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"인수 판별 문제"},
+    {examNum:"21번",desc:"√(9x²+18x+9) 정수·소수부분 응용",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"정수/소수부분 분리"},
+  ],
+};
+
+// ─── 중3 상현중학교 ───
+SCHOOL_DATA["중3_상현중학교"] = {
+  school:"상현중학교", grade:"중3", subject:"수학", examDate:"4월 중순", pagesInFile:"17~21",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:23, mcCount:20, saCount:3, essayCount:0,
+  mcPoints:80, saPoints:20, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"설명 중 옳은 것 (정답 2개)",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:4,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"(-√6)²의 음의 제곱근 A, √π의 양의 제곱근 B → A+B",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"개념확인형",desc:"세 수 모두 무리수인 것 (정답 2개)",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"a=2√3-1, b=3√3-1, c=8-√27 대소관계",sumanpeu:"수만프 중3 2회"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"다음 중 옳지 않은 것",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"A, B 조건 → A+6B의 값",sumanpeu:"수만프 중3 2회"},
+    {num:"7",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"두 주사위 눈 xy, √(8/3·xy)가 자연수일 확률",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"응용형",desc:"일차함수 y=ax+b가 1사분면 지나지 않을 때 식 간단히",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"응용형",desc:"정사각형 ABCD에서 AC=AQ → 점 Q에 대응하는 수",sumanpeu:"부교재 유사"},
+    {num:"10",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"6√2-2√3/6+√2|6-√3/9| 간단히",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중하",qType:"계산형",desc:"인수분해 적용 계산",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"직육면체 부피 이용 인수분해 높이",sumanpeu:"수만프 중3 1회"},
+    {num:"13",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"사다리꼴 다각형 ABCD 넓이 인수분해",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"수직선 사각형 넓이 조건 PQ 길이",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"삼각형 ABC 이용 BC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"복합형",desc:"직사각형 가로·세로 2x+1 인수분해 도형 응용",sumanpeu:"수만프 중3 3회"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 잘못 본 경우 바른 식 구하기",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"x²-(m-5)x+49 완전제곱식 m값의 합",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"(a+b)(a-b)+3=0에서 식의 값",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"(a+b)(a-4)(a+b-3) 인수분해",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:4,unit:"제곱근과 실수",diff:"중",qType:"서술형",desc:"√108=a√3, 2√5=√b일 때 b/a 값",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:6,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"x=1/(3-√10), y=3/(√5-√2)일 때 x²-y² 구하기",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:5,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"1<x<3일 때 조건 만족 x 구하기",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:5,unit:"다항식의 인수분해",diff:"상",qType:"서술형",desc:"이차방정식 조건 한 근이 1, 다른 근 구하기",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:13,color:"#3949ab"},{name:"다항식의 인수분해",count:10,color:"#1565c0"}],
+  diffStats:[{label:"하",count:2,color:"#4caf50"},{label:"중하",count:2,color:"#8bc34a"},{label:"중",count:11,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "선택형 20문항(80점)+서답형 4문항(20점)으로 구성, 과목코드 04, 4월 중순 시행.",
+    "제곱근 영역(13문항)과 인수분해(10문항)의 균형 있는 출제. 대소관계·조건 추론형이 다수.",
+    "서답형에서 유리화·켤레무리수·절댓값 조건 계산 등 중~상 수준 문항이 출제되었다.",
+    "수만프 중3 1~3회 유사 문항이 4문항 출제, 부교재 연계 문항도 2문항 이상 확인.",
+    "서답형 4번의 이차방정식 연계 문항은 다음 단원 예고 성격으로 출제범위 경계 문항이다.",
+  ],
+  connections:[
+    {examNum:"4번",desc:"a=2√3-1, b=3√3-1, c=8-√27 대소",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"세 수의 대소 관계 추론"},
+    {examNum:"6번",desc:"A,B 조건에서 A+6B",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"무리수 조건 계산"},
+    {examNum:"12번",desc:"직육면체 부피 인수분해 높이",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"인수분해 도형 응용"},
+    {examNum:"16번",desc:"가로·세로 2x+1 인수분해 도형",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"인수분해 복합 응용"},
+  ],
+};
+
+// ─── 중3 경원중학교 ───
+SCHOOL_DATA["중3_경원중학교"] = {
+  school:"경원중학교", grade:"중3", subject:"수학", examDate:"4월 24일", pagesInFile:"25~30",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:23, mcCount:20, saCount:3, essayCount:0,
+  mcPoints:85, saPoints:15, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"실수에 대한 설명 옳지 않은 것",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"추론형",desc:"두 실수의 대소 관계 옳지 않은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"(x+3)(x-5)=-ax+b에서 a-b",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3,unit:"제곱근과 실수",diff:"중하",qType:"추론형",desc:"두 식의 공통인수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"응용형",desc:"제곱근표 √0.0226 값 구하기",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"근호 포함 계산 가장 큰 것",sumanpeu:"수만프 중3 1회"},
+    {num:"7",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"개념확인형",desc:"인수분해 바르게 된 것",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"(2√54-√24)+√2-6/√3 간단히",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"x=3+2√2, y=3-2√2일 때 x²-y² 값",sumanpeu:"수만프 중3 1회"},
+    {num:"10",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"2x+1을 인수로 갖는 세 일차식 곱",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 활용 계산",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"수직선 위 사각형 넓이 조건 PQ 길이",sumanpeu:"부교재 유사"},
+    {num:"13",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"추론형",desc:"두 다항식 인수분해 조건 추론",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"인수분해 종합 복합 응용",sumanpeu:"수만프 중3 3회"},
+    {num:"15",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"직사각형 잘라낸 잔여 넓이 인수분해",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"잘못 전개한 경우 원래 정답",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 공식 적용",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"도형 인수분해 응용",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"막대 붙여 직사각형 둘레",sumanpeu:"부교재 유사"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"인수분해 복합 응용 도형",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:5,unit:"제곱근과 실수",diff:"중",qType:"서술형",desc:"제곱근표 응용 √0.0326 구하기",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:5,unit:"다항식의 인수분해",diff:"중상",qType:"서술형",desc:"인수분해 활용 계산 식의 값",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:5,unit:"다항식의 인수분해",diff:"상",qType:"서술형",desc:"조건 만족 인수분해 복합 서술",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:9,color:"#3949ab"},{name:"다항식의 인수분해",count:14,color:"#1565c0"}],
+  diffStats:[{label:"하",count:3,color:"#4caf50"},{label:"중하",count:2,color:"#8bc34a"},{label:"중",count:12,color:"#ff9800"},{label:"중상",count:5,color:"#f44336"},{label:"상",count:1,color:"#9c27b0"}],
+  comments:[
+    "선택형 20문항+서답형 3문항, 총 100점 구성. 4월 24일 시행.",
+    "인수분해 단원 14문항으로 비중이 높으며, 제곱근 계산과 실수 개념 문항이 고르게 출제되었다.",
+    "대소 비교·근호 계산·인수분해 도형 응용이 핵심 유형으로 출제되었다.",
+    "서답형에서 제곱근표 활용, 인수분해 활용 계산, 복합 서술형이 순서대로 출제되었다.",
+    "수만프 중3 1, 3회 유사 문항이 3문항 확인되고, 부교재 연계 2문항도 포함된다.",
+  ],
+  connections:[
+    {examNum:"6번",desc:"근호 포함 계산 가장 큰 것",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"근호 대소 계산"},
+    {examNum:"9번",desc:"x=3+2√2, y=3-2√2 x²-y²",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"켤레무리수 계산"},
+    {examNum:"14번",desc:"인수분해 종합 복합",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"인수분해 복합 문제"},
+  ],
+};
+
+// ─── 중3 대원국제중학교 ───
+SCHOOL_DATA["중3_대원국제중학교"] = {
+  school:"대원국제중학교", grade:"중3", subject:"수학(영어)", examDate:"-", pagesInFile:"31~35",
+  scope:"제곱근과 실수 + 다항식의 인수분해 (영어 출제)",
+  totalQ:24, mcCount:24, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.8,unit:"제곱근과 실수",diff:"중하",qType:"계산형",desc:"2025×2027+1/2026 값",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3.8,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"a rational, b irrational → 항상 옳은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.8,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"If x<0, which is always true",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.9,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"세 수 A=10-√5, B=5√2-2, C=3+2√3 대소",sumanpeu:"수만프 중3 2회"},
+    {num:"5",type:"선택형",score:3.9,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"√(308n)/3이 자연수 → 가장 작은 n",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.9,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"√(4x),√(5x),√(6x) 모두 무리수→100이하 x 개수",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 바르게 된 것",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"(2√54-√24)+√2-6/√3 간단히",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"x=3+2√2, y=3-2√2, x²-y² 값",sumanpeu:"수만프 중3 1회"},
+    {num:"10",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"직사각형 관련 조건 복합 인수분해",sumanpeu:"부교재 유사"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"수직선 정사각형 ABCD, AB=AQ → PQ 길이",sumanpeu:"부교재 유사"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 목록 중 바르게 된 것",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"추론형",desc:"두 다항식 공통인수 조건",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"직사각형 잔여 넓이 인수분해",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 응용 계산",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"인수분해 복합 도형 응용",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"복합형",desc:"인수분해 고난도 복합",sumanpeu:"수만프 중3 3회"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"인수분해 도형 고난도 응용",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"직사각형 변의 길이 2x+1 잔여 넓이",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"사다리꼴 빗면 이용 BC 길이",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"추론형",desc:"연속 두 짝수 제곱 차 항상 □의 배수",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"두 정사각형 변 자연수 조건",sumanpeu:"부교재 유사"},
+    {num:"23",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"복합형",desc:"고난도 복합 인수분해 및 조건 추론",sumanpeu:"-"},
+    {num:"24",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"응용형",desc:"막대 카드 붙여 직사각형 둘레",sumanpeu:"부교재 유사"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:10,color:"#3949ab"},{name:"다항식의 인수분해",count:14,color:"#1565c0"}],
+  diffStats:[{label:"하",count:2,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:12,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:3,color:"#9c27b0"}],
+  comments:[
+    "수학 문제를 영어로 출제하는 대원국제중 특성상 영문 문항이 다수 포함되었다.",
+    "선택형 24문항으로 구성, 인수분해 비중(14문항, 58%)이 높다.",
+    "영어 출제 특성상 개념 이해 및 영어 독해 능력이 동시에 요구된다.",
+    "상 난이도 문항이 3문항으로 타 학교 대비 다소 높은 수준이다.",
+    "수만프 중3 1~3회 유사 문항 3개, 부교재 연계 4개가 확인된다.",
+  ],
+  connections:[
+    {examNum:"4번",desc:"세 수 A,B,C 대소 비교",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"세 무리수 대소 관계"},
+    {examNum:"9번",desc:"x=3+2√2, y=3-2√2 x²-y²",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"켤레무리수 계산"},
+    {examNum:"17번",desc:"인수분해 고난도 복합",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"인수분해 고난도"},
+  ],
+};
+
+// ─── 중3 동방중학교 ───
+SCHOOL_DATA["중3_동방중학교"] = {
+  school:"동방중학교", grade:"중3", subject:"수학", examDate:"4월 28일", pagesInFile:"36~40",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:15, mcCount:11, saCount:4, essayCount:0,
+  mcPoints:65, saPoints:35, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"다음 중 옳은 것",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"(-√2)²의 나머지 넷과 다른 하나",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"계산형",desc:"a-b<0, ab<0일 때 √a²-√b² 간단히",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"√(110+x)가 자연수 → 가장 작은 자연수 x",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"□안의 양수가 가장 작은 식 고르기",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3,unit:"제곱근과 실수",diff:"중",qType:"개념확인형",desc:"다음 중 옳은 것",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"√2×√3×√a×√12×√2a=36일 때 자연수 a",sumanpeu:"수만프 중3 1회"},
+    {num:"8",type:"선택형",score:5,unit:"제곱근과 실수",diff:"중상",qType:"응용형",desc:"√777-√0.77 소수점 아래 첫째 반올림",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"√(3x+y)-(3x-y)² 인수분해",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"밑면 반지름 조건에서 원기둥 컵 높이",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"직사각형에서 색칠한 부분 넓이",sumanpeu:"부교재 유사"},
+    {num:"서논1",type:"서술형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"서술형",desc:"완전제곱식 조건 A+B 구하기",sumanpeu:"-"},
+    {num:"서논2",type:"서술형",score:5,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"√36+7a=5√3 만족 a,b → a+b",sumanpeu:"-"},
+    {num:"서논3",type:"서술형",score:5,unit:"다항식의 인수분해",diff:"중상",qType:"서술형",desc:"제곱근 차이 인수분해 서술",sumanpeu:"-"},
+    {num:"서논4",type:"서술형",score:4,unit:"다항식의 인수분해",diff:"상",qType:"서술형",desc:"잘못 보아 계산한 경우 바른 값",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:9,color:"#3949ab"},{name:"다항식의 인수분해",count:6,color:"#1565c0"}],
+  diffStats:[{label:"하",count:3,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:5,color:"#ff9800"},{label:"중상",count:4,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "선택형 11문항+서술형 4문항 구성, 3~5점 혼합 배점. 4월 28일 시행.",
+    "제곱근 단원이 전체의 60% 이상을 차지하며, 근호 계산과 자연수 조건 추론이 핵심 유형.",
+    "서논술형에서는 완전제곱식, 조건 계산, 인수분해 잘못 본 경우 복원 등 다양한 유형이 출제.",
+    "수만프 중3 1회 유사 1문항, 부교재 연계 1문항 확인.",
+    "난이도는 전체적으로 중 수준이나 서논술형에서 중상·상 문항이 집중되어 있다.",
+  ],
+  connections:[
+    {examNum:"7번",desc:"√2×√3×√a×√12×√2a=36, 자연수 a",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"근호 연산 조건 자연수"},
+  ],
+};
+
+// ─── 중3 이수중학교 ───
+SCHOOL_DATA["중3_이수중학교"] = {
+  school:"이수중학교", grade:"중3", subject:"수학", examDate:"4월 23일", pagesInFile:"40~45",
+  scope:"제곱근과 실수 + 다항식의 인수분해 + 유리수와 순환소수(일부)",
+  totalQ:21, mcCount:18, saCount:3, essayCount:0,
+  mcPoints:72, saPoints:28, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"근호를 사용하지 않고 나타낼 수 있는 수",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"나머지 넷과 값이 다른 하나",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"(3z+y)(x-2y) 전개 a+b+c",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"개념확인형",desc:"<보기>에서 옳은 것만 있는 대로 고르기",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"응용형",desc:"순환소수 1.308에 x 곱해 유한소수 → 가장 작은 자연수",sumanpeu:"수만프 중2 1회"},
+    {num:"6",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"기약분수 유한소수 조건 a+b 될 수 없는 것",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"5/27 소수점 아래 20자리까지 숫자의 합",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"응용형",desc:"기약분수를 잘못 나타낸 후 바른 기약분수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"소수점 반갈아 순환소수 조건 x 범위",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"원기둥 부피 비율",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"직사각형 9개 분할 H는 C의 몇 배",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"직육면체 겉넓이와 삼각형 높이 식",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"구슬 5개 무게 순서",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"할인 후 배송비 포함 원래 판매가격 식",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"회전체 겉넓이 응용 EC 길이",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"분모 12, 1/4<x<3/2 순환소수 ab값",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"1.aḃ+1.ḃȧ=3.1̇일 때 a+b",sumanpeu:"수만프 중2 5회"},
+    {num:"18",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"추론형",desc:"지수법칙 응용",sumanpeu:"수만프 중2 5회"},
+    {num:"서논1",type:"서술형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"서술형",desc:"순환소수 급수를 기약분수로",sumanpeu:"-"},
+    {num:"서논2",type:"서술형",score:7,unit:"다항식의 인수분해",diff:"중상",qType:"서술형",desc:"직각삼각형 두 회전체 V1/V2 구하기",sumanpeu:"-"},
+    {num:"서논3",type:"서술형",score:7,unit:"제곱근과 실수",diff:"상",qType:"서술형",desc:"ax+b>0 조건 a/b 최댓값",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:6,color:"#3949ab"},{name:"유리수와 순환소수",count:7,color:"#00838f"},{name:"다항식의 인수분해",count:6,color:"#1565c0"},{name:"식의 계산",count:2,color:"#0277bd"}],
+  diffStats:[{label:"하",count:3,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:11,color:"#ff9800"},{label:"중상",count:5,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "선택형 18문항+서논술형 3문항 구성, 4월 23일 시행.",
+    "유리수·순환소수 단원이 포함되어 타 학교 대비 시험 범위가 넓다.",
+    "수만프 중2 1회, 5회 유사 문항이 3개 확인되며, 중2 수만프 내용이 상당 부분 출제되었다.",
+    "서논술형에서 급수, 회전체, 부등식 조건 등 다양한 고난도 유형이 출제되었다.",
+    "배점이 3~7점까지 다양하게 분포되어 있어 문항별 점수 관리가 중요하다.",
+  ],
+  connections:[
+    {examNum:"5번",desc:"순환소수 × 자연수 → 유한소수",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"유한소수 조건 자연수"},
+    {examNum:"17번",desc:"1.aḃ+1.ḃȧ=3.1̇일 때 a+b",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"순환소수 합 조건 추론"},
+    {examNum:"18번",desc:"지수법칙 응용",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"지수법칙 계산 유형"},
+  ],
+};
+
+// ─── 중3 세화여자중학교 ───
+SCHOOL_DATA["중3_세화여자중학교"] = {
+  school:"세화여자중학교", grade:"중3", subject:"수학", examDate:"4월 27일", pagesInFile:"46~50",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:23, mcCount:19, saCount:4, essayCount:0,
+  mcPoints:76, saPoints:24, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"개념확인형",desc:"무리수를 모두 고르면 (정답 2개)",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"개념확인형",desc:"다음 중 옳은 것을 모두 고르면 (정답 2개)",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"a-b<0, ab<0일 때 다음 중 옳은 것",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"다음에서 옳지 않은 것 (정답 2개)",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"두 수의 대소 관계 옳은 것 모두 (정답 2개)",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"계산형",desc:"(2√54-√24)+√2-6/√3 간단히",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"근호 포함 계산 가장 큰 것",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"x=3+2√2, y=3-2√2 x²-y²",sumanpeu:"수만프 중3 1회"},
+    {num:"9",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"두 분수 사이 분모 60인 유한소수 개수",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"소수점 반갈아 순환소수 조건",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"계산 결과 옳은 것",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"다항식 덧셈·뺄셈 계산",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"부등식 성질 중 옳지 않은 것",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"자연수 해의 개수 구하기",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"추론형",desc:"자연수 해 3개일 때 a의 범위",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"자연수 해가 존재하지 않을 때 a의 범위",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"왕복 산책 최대 거리",sumanpeu:"수만프 중2 5회"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"추론형",desc:"(a-b)x 해 x<-1일 때 (a+b)x 해",sumanpeu:"수만프 중2 5회"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"온라인 vs 오프라인 몇 개 이상 구매 유리",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:5.7,unit:"제곱근과 실수",diff:"중",qType:"서술형",desc:"순환소수 급수 기약분수로",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:6.3,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"조건 만족 이차방정식 해",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:6.3,unit:"다항식의 인수분해",diff:"상",qType:"서술형",desc:"ax+b>0 조건 a/b 최댓값 (서·논술형)",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:5.7,unit:"다항식의 인수분해",diff:"중상",qType:"서술형",desc:"원기둥 구멍 x개 부피 조건 최소 구멍 수",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"제곱근과 실수",count:10,color:"#3949ab"},{name:"일차부등식",count:6,color:"#00838f"},{name:"다항식의 인수분해",count:5,color:"#1565c0"},{name:"유리수·순환소수",count:2,color:"#0277bd"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:13,color:"#ff9800"},{label:"중상",count:7,color:"#f44336"},{label:"상",count:3,color:"#9c27b0"}],
+  comments:[
+    "선택형 19문항+서답형 4문항 구성, 세화여중은 4월 27일에 시행되었다.",
+    "제곱근, 순환소수, 일차부등식이 복합적으로 출제되어 시험 범위가 넓다.",
+    "난이도 분포가 중~상에 집중되어 있으며 하, 중하 난이도 문항이 없다.",
+    "수만프 중2 1회, 5회 유사 문항이 3문항, 서답형에서 고난도 서술 문항이 출제되었다.",
+    "일차부등식 단원이 전체 6문항으로 중2 수학 내용이 상당 비중을 차지한다.",
+  ],
+  connections:[
+    {examNum:"8번",desc:"x=3+2√2, y=3-2√2 x²-y²",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"켤레무리수 계산"},
+    {examNum:"17번",desc:"왕복 산책 최대 거리",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"일차부등식 활용 거리"},
+    {examNum:"18번",desc:"(a-b)x 해 조건에서 (a+b)x 해",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"부등식 해 조건 추론"},
+  ],
+};
+
+// ─── 중3 신반포중학교 ───
+SCHOOL_DATA["중3_신반포중학교"] = {
+  school:"신반포중학교", grade:"중3", subject:"수학", examDate:"-", pagesInFile:"51~60",
+  scope:"제곱근과 실수 + 유리수와 순환소수 + 다항식의 인수분해",
+  totalQ:24, mcCount:21, saCount:3, essayCount:0,
+  mcPoints:86, saPoints:14, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"하",qType:"개념확인형",desc:"순환소수를 틀리게 나타낸 것",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"유한·순환소수 분류 옳은 것 개수",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"계산 결과 옳은 것",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"분모 60인 유한소수 개수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"기약분수 a/37, 소수로 1.27̄ → 자연수 n",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"순환소수 0.83 × 자연수 세제곱 → 세 자리 자연수 가장 작은",sumanpeu:"수만프 중3 3회"},
+    {num:"7",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"순환소수 소수점 아래 47번째 자리 숫자",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"기약분수 잘못 본 후 바른 기약분수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"소수점 반갈아 순환소수 0초과 4/7미만 x 최대",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"원기둥 부피 비율 식의 계산",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"직사각형 넓이 삼각형 넓이 조건 n자리 자연수 a",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직육면체 겉넓이와 삼각형 높이 식",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"지수 계산 조건 a+b+c",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"지수 조건 추론 자릿수",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"사다리꼴 ABCD 넓이 BC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"식의 계산 응용",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"직사각형 색칠 부분 넓이 계산",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"인수분해 응용 계산",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"막대 대수 카드 붙이기 둘레",sumanpeu:"부교재 유사"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"조건 만족 순서쌍 개수",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"복합형",desc:"함수 f, g 조건 복합 추론",sumanpeu:"-"},
+    {num:"서논1",type:"서술형",score:5,unit:"유리수와 순환소수",diff:"중",qType:"서술형",desc:"순환소수 급수 기약분수 나타내기",sumanpeu:"-"},
+    {num:"서논2",type:"서술형",score:5,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"√(36+7a)=5√3 만족 a+b",sumanpeu:"-"},
+    {num:"서논3",type:"서술형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"서술형",desc:"√(x²+3x+30)이 자연수일 때 x의 합",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"유리수와 순환소수",count:9,color:"#00838f"},{name:"식의 계산",count:6,color:"#3949ab"},{name:"다항식의 인수분해",count:5,color:"#1565c0"},{name:"제곱근과 실수",count:4,color:"#0277bd"}],
+  diffStats:[{label:"하",count:1,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:13,color:"#ff9800"},{label:"중상",count:9,color:"#f44336"},{label:"상",count:1,color:"#9c27b0"}],
+  comments:[
+    "선택형 21문항+서논술형 3문항, 총 24문항 100점 구성.",
+    "유리수·순환소수 단원이 포함되어 시험 범위가 넓으며, 소수 분류·순환마디 추론이 주요 유형이다.",
+    "중상 난이도 비율이 높아(37%) 전반적으로 높은 수준의 시험이다.",
+    "수만프 중3 3회 유사 1문항, 부교재 유사 2문항이 확인된다.",
+    "서논술형에서 순환소수 급수·근호 조건·제곱근 자연수 조건 등 고난도 서술 문항이 출제되었다.",
+  ],
+  connections:[
+    {examNum:"6번",desc:"순환소수 세제곱 자연수 조건",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"순환소수 자연수 조건 추론"},
+  ],
+};
+
+// ═══ 파트2: 중2 학교 데이터 ═══
+
+// ─── 중2 원촌중학교 ───
+SCHOOL_DATA["중2_원촌중학교"] = {
+  school:"원촌중학교", grade:"중2", subject:"수학", examDate:"4월 30일", pagesInFile:"61~70",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 단항식·다항식)",
+  totalQ:23, mcCount:23, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"하",qType:"개념확인형",desc:"순환소수 틀리게 나타낸 것",sumanpeu:"수만프 중2 1회"},
+    {num:"2",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"유한·순환소수 분류 옳은 것 개수",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"식의 계산",diff:"중하",qType:"개념확인형",desc:"계산 결과 옳은 것",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"분모 60인 유한소수 개수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"a/37, 소수 1.27̄ → 자연수 n",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"순환소수 0.83 세제곱 → 세 자리 자연수 가장 작은",sumanpeu:"수만프 중2 3회"},
+    {num:"7",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"순환소수 소수점 47번째 자리 숫자",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"기약분수 잘못 본 후 바른 기약분수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"소수점 반갈아 순환소수 0초과 4/7미만 x 최대",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"원기둥 부피 비율 식의 계산",sumanpeu:"수만프 중2 6회"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"직사각형 9개 분할 H는 C의 몇 배",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"응용형",desc:"직육면체 겉넓이와 삼각형 높이",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"4ⁿ+4^(n+1)+2^(2n+1)=448에서 a+b+c",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"지수 조건 추론 자릿수",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"사다리꼴 ABCD 넓이 BC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"도수분포 상대도수 계산",sumanpeu:"수만프 중2 6회"},
+    {num:"17",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직사각형 색칠 부분 넓이",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"식의 계산 응용",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"응용형",desc:"막대 카드 붙이기 둘레",sumanpeu:"부교재 유사"},
+    {num:"20",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"복합형",desc:"함수 수열 조건 순서쌍",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"복합형",desc:"함수 f,g 조건 복합 추론",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:4,unit:"식의 계산",diff:"상",qType:"복합형",desc:"직사각형 PQRS 넓이 고난도 추론",sumanpeu:"수만프 중2 2회"},
+    {num:"23",type:"선택형",score:4,unit:"식의 계산",diff:"상",qType:"복합형",desc:"고난도 복합 조건 추론",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"유리수와 순환소수",count:9,color:"#00838f"},{name:"식의 계산",count:14,color:"#3949ab"}],
+  diffStats:[{label:"하",count:1,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:12,color:"#ff9800"},{label:"중상",count:7,color:"#f44336"},{label:"상",count:2,color:"#9c27b0"}],
+  comments:[
+    "전체 23문항 선택형 구성, 4점 균일 배점. 4월 30일 시행.",
+    "유리수·순환소수(9문항)와 식의 계산(14문항)이 고르게 출제되었다.",
+    "순환소수 조건 추론, 순환마디 n번째 자리 숫자, 지수법칙 응용이 핵심 유형이다.",
+    "수만프 중2 1회, 2회, 3회, 6회 유사 문항이 5개로 연계율이 높다.",
+    "중상·상 난이도 비율이 39%로 다소 높은 수준의 시험이다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"순환소수 틀리게 나타낸 것",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"순환마디 개념 확인"},
+    {examNum:"6번",desc:"순환소수 세제곱 → 세 자리 자연수",sumanpeu:"수만프 중2 3회 유사",sumanpeuDesc:"순환소수 자연수 조건"},
+    {examNum:"10번",desc:"원기둥 부피 비율 계산",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"원기둥 부피 식 계산"},
+    {examNum:"16번",desc:"도수분포 상대도수 계산",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"통계 식 계산"},
+    {examNum:"22번",desc:"직사각형 PQRS 넓이 고난도",sumanpeu:"수만프 중2 2회 유사",sumanpeuDesc:"도형 넓이 복합 추론"},
+  ],
+};
+
+// ─── 중2 세화여자중학교 ───
+SCHOOL_DATA["중2_세화여자중학교"] = {
+  school:"세화여자중학교", grade:"중2", subject:"수학", examDate:"4월 27일", pagesInFile:"71~81",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 다항식) + 일차부등식",
+  totalQ:24, mcCount:20, saCount:4, essayCount:0,
+  mcPoints:76, saPoints:24, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"하",qType:"개념확인형",desc:"순환소수를 틀리게 나타낸 것",sumanpeu:"수만프 중2 1회"},
+    {num:"2",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"a/120 약분하면 1/b 유한소수 → a+b",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.5,unit:"식의 계산",diff:"상",qType:"응용형",desc:"부채꼴+직사각형 회전체 겉넓이 28πx⁴y EC 길이",sumanpeu:"수만프 중2 5회"},
+    {num:"4",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"14/33 소수 4번째·17번째 자리 → 0.aḃ 기약분수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"분수를 소수로 비교 두 번째 큰 수",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"분모 12, 1/4<x<3/2 순환소수 ab 값",sumanpeu:"수만프 중2 5회"},
+    {num:"7",type:"선택형",score:3.5,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"1.aḃ+1.ḃȧ=3.1̇일 때 a+b",sumanpeu:"수만프 중2 5회"},
+    {num:"8",type:"선택형",score:3.5,unit:"식의 계산",diff:"중",qType:"계산형",desc:"지수법칙 응용 a×bⁿ 꼴",sumanpeu:"수만프 중2 5회"},
+    {num:"9",type:"선택형",score:3.5,unit:"식의 계산",diff:"중하",qType:"개념확인형",desc:"단항식·다항식 계산 옳은 것 개수",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3.5,unit:"식의 계산",diff:"중",qType:"추론형",desc:"저울 비교 구슬 5개 무게 순서",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중하",qType:"계산형",desc:"분수 포함 다항식 x계수+상수항 합",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"할인 후 배송비 포함 원래 판매가격 식",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"일차부등식",diff:"중하",qType:"계산형",desc:"자연수 해 개수",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"추론형",desc:"자연수 해 3개일 때 a 범위",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"일차부등식",diff:"하",qType:"개념확인형",desc:"부등식 성질 중 옳지 않은 것",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"자연수 해가 존재하지 않을 때 a 범위",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"응용형",desc:"왕복 산책 최대 거리",sumanpeu:"수만프 중2 5회"},
+    {num:"18",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"(a-b)x 해 x<-1일 때 (a+b)x 해",sumanpeu:"수만프 중2 5회"},
+    {num:"19",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"응용형",desc:"온라인 vs 오프라인 몇 개 이상 구매 유리",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"응용형",desc:"원기둥 구멍 x개 부피 조건 최소 구멍 수",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:5,unit:"유리수와 순환소수",diff:"중",qType:"서술형",desc:"순환소수 급수 기약분수",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:6,unit:"일차부등식",diff:"중상",qType:"서술형",desc:"ax+b>0 a/b 최댓값 (서·논술형)",sumanpeu:"수만프 중2 5회"},
+    {num:"서답3",type:"서답형",score:5,unit:"일차부등식",diff:"중",qType:"서술형",desc:"단체자유이용권 최소 몇 명부터 유리",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:8,unit:"식의 계산",diff:"상",qType:"서술형",desc:"정사각뿔 자르고 직각기둥 얹기 b값 구하기",sumanpeu:"수만프 중2 5회"},
+  ],
+  unitStats:[{name:"유리수와 순환소수",count:7,color:"#00838f"},{name:"식의 계산·지수법칙",count:5,color:"#3949ab"},{name:"일차부등식",count:8,color:"#0277bd"}],
+  diffStats:[{label:"하",count:2,color:"#4caf50"},{label:"중하",count:3,color:"#8bc34a"},{label:"중",count:9,color:"#ff9800"},{label:"중상",count:7,color:"#f44336"},{label:"상",count:3,color:"#9c27b0"}],
+  comments:[
+    "선택형 20문항+서답형 4문항, 과목코드 05, 4월 27일 시행.",
+    "유리수·순환소수, 식의 계산, 일차부등식이 복합적으로 출제되었다.",
+    "수만프 중2 5회 유사 문항이 무려 8문항으로 연계율이 매우 높다.",
+    "서답형에서 서논술형 고난도 문항(ax+b>0 조건, 정사각뿔 구조 문항)이 출제되었다.",
+    "일차부등식 활용 문항이 다수 포함되어 있어 중2 수학 전 범위에 걸쳐 출제되었다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"순환소수 틀리게 나타낸 것",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"순환마디 개념"},
+    {examNum:"3번",desc:"회전체 겉넓이 응용",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"식의 계산 고난도 응용"},
+    {examNum:"6번",desc:"분모 12, 순환소수 ab 값",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"순환소수 조건 추론"},
+    {examNum:"7번",desc:"1.aḃ+1.ḃȧ=3.1̇, a+b",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"순환소수 합 추론"},
+    {examNum:"8번",desc:"지수법칙 응용 a×bⁿ",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"지수법칙 계산"},
+    {examNum:"17번",desc:"왕복 산책 최대 거리",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"일차부등식 활용"},
+    {examNum:"18번",desc:"(a-b)x 해 조건 추론",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"부등식 해 조건"},
+    {examNum:"서답2·4",desc:"ax+b>0 조건, 정사각뿔 복합",sumanpeu:"수만프 중2 5회 유사",sumanpeuDesc:"고난도 서술형"},
+  ],
+};
+
+// ─── 중2 서일중학교 ───
+SCHOOL_DATA["중2_서일중학교"] = {
+  school:"서일중학교", grade:"중2", subject:"수학", examDate:"4월 30일", pagesInFile:"82~93",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 단항식·다항식) + 일차부등식",
+  totalQ:25, mcCount:25, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"하",qType:"계산형",desc:"순환소수 7.8157...의 순환마디",sumanpeu:"수만프 중2 1회"},
+    {num:"2",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중하",qType:"개념확인형",desc:"<보기> 옳은 것 모두",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"순환소수 소수점 아래 104~109번째 자리 숫자 합",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"분모 36인 유한소수 개수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"기약분수 a/37 소수 1.27̄ → 자연수 n",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:1.2,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"서로소 두 자연수 a,b, 1.419×a/b=0.3 → a-2b",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:1.2,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"지수법칙 응용 자릿수 일의 자리 a+b",sumanpeu:"수만프 중2 6회"},
+    {num:"8",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"기약분수 잘못 1.92→3.03 바른 기약분수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:1.2,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"소수점 0초과 4/7미만 x 최대 얼마",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:1.2,unit:"식의 계산",diff:"중",qType:"계산형",desc:"원기둥 부피 비율",sumanpeu:"수만프 중2 6회"},
+    {num:"11",type:"선택형",score:1.2,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"직육면체 삼각형 높이 n자리",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:1.2,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직육면체 겉넓이 삼각형 높이 식",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:1.2,unit:"식의 계산",diff:"중",qType:"계산형",desc:"지수 계산 조건 a+b+c",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:1.2,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"지수 조건 추론 자릿수",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:1.2,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"사다리꼴 ABCD 넓이 BC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:1.2,unit:"식의 계산",diff:"중",qType:"계산형",desc:"도수분포 상대도수 계산",sumanpeu:"수만프 중2 6회"},
+    {num:"17",type:"선택형",score:1.2,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직사각형 색칠 부분 넓이",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:1.2,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 자연수 x 개수",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:1.2,unit:"일차부등식",diff:"중",qType:"추론형",desc:"π값의 범위 조건",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:1.2,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"c<b<0<a-|a|=|c| 보기 옳은 것 모두",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:1.2,unit:"일차부등식",diff:"중",qType:"추론형",desc:"a에 대해 x=3이 일차부등식 해 → 보기 옳은 것",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:1.2,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"일차부등식 해 같을 때 상수 k",sumanpeu:"-"},
+    {num:"23",type:"선택형",score:1.2,unit:"일차부등식",diff:"중",qType:"추론형",desc:"일차부등식 해 x≥-5/6 상수 k",sumanpeu:"-"},
+    {num:"24",type:"선택형",score:1.2,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"일차부등식 두 해 같을 때 k",sumanpeu:"-"},
+    {num:"25",type:"선택형",score:1.2,unit:"일차부등식",diff:"중",qType:"추론형",desc:"서로소 자연수 a,b 부등식 해",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"유리수와 순환소수",count:8,color:"#00838f"},{name:"식의 계산",count:9,color:"#3949ab"},{name:"일차부등식",count:8,color:"#0277bd"}],
+  diffStats:[{label:"하",count:1,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:14,color:"#ff9800"},{label:"중상",count:9,color:"#f44336"},{label:"상",count:0,color:"#9c27b0"}],
+  comments:[
+    "전체 25문항 선택형, 1.2점 균일 배점. 4월 30일 시행.",
+    "유리수·순환소수, 식의 계산, 일차부등식 세 단원이 고르게 출제되었다.",
+    "중상 난이도 비율이 36%로 전반적으로 높은 수준이다.",
+    "수만프 중2 1회, 6회 유사 문항이 4개 확인된다.",
+    "일차부등식 단원에서 해의 조건 추론 문항이 집중 출제되었다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"순환소수 7.815...의 순환마디",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"순환마디 계산"},
+    {examNum:"7번",desc:"지수법칙 자릿수 일의 자리",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"지수법칙 응용"},
+    {examNum:"10번",desc:"원기둥 부피 비율",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"원기둥 부피 식"},
+    {examNum:"16번",desc:"도수분포 상대도수",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"통계 식 계산"},
+  ],
+};
+
+// ═══ 파트2: 고1 학교 데이터 ═══
+
+// ─── 고1 반포고등학교 ───
+SCHOOL_DATA["고1_반포고등학교"] = {
+  school:"반포고등학교", grade:"고1", subject:"공통수학1", examDate:"4월 28일", pagesInFile:"94~101",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 이차방정식과 이차함수)",
+  totalQ:24, mcCount:16, saCount:8, essayCount:0,
+  mcPoints:60, saPoints:40, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"방정식과 부등식",diff:"하",qType:"계산형",desc:"(3+2i)+(4+8i) 간단히 (i=√-1)",sumanpeu:"수만프 고1 1회"},
+    {num:"2",type:"선택형",score:3.1,unit:"다항식",diff:"중하",qType:"계산형",desc:"(a-2)x²+b+3=0 항등식 ab",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.2,unit:"방정식과 부등식",diff:"중하",qType:"추론형",desc:"이차방정식 실근 자연수 a 개수",sumanpeu:"수만프 고1 2회"},
+    {num:"4",type:"선택형",score:3.3,unit:"다항식",diff:"중하",qType:"계산형",desc:"P(x)=2x³-7x²+ax-5, x-5로 나눠질 때 a",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.4,unit:"방정식과 부등식",diff:"중상",qType:"응용형",desc:"(1+5i)z-3iz=11-8i → z·z̄",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"다항식",diff:"중하",qType:"계산형",desc:"x⁴+x²+1=(x²+ax+b)(x²-ax+b) a+b",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:3.7,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"x,y,z 실수 조건 xyz=p/q p+q",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:3.8,unit:"방정식과 부등식",diff:"상",qType:"응용형",desc:"s₁(a), s₂(a) 정의 h(0)+···+h(4)",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3.9,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"α,β 두 실근 각 제곱 이차방정식 a+b+c=274",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3.9,unit:"다항식",diff:"중상",qType:"응용형",desc:"f(x)+f(-x-8)=-56 조건 R(3)",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:3.9,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"z=1+2√3i/2 보기 옳은 것",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.0,unit:"방정식과 부등식",diff:"중상",qType:"응용형",desc:"직육면체 높이 x+2 부피 x³+2x²-x+a 겉넓이",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.1,unit:"방정식과 부등식",diff:"상",qType:"응용형",desc:"주사위 n번 던져 곱 16 가능한 n 합",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.2,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"y=x²+a, y=bx OA:OB=1:2 정수 (a,b) 개수",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4.3,unit:"방정식과 부등식",diff:"중상",qType:"응용형",desc:"α²+2β=1 p+q 값",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"직선 y=-x+k 이차함수 교점 k₁+k₂",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:3,unit:"다항식",diff:"중",qType:"서술형",desc:"√a 조건 실수 a,b 식의 값",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:3.5,unit:"다항식",diff:"중",qType:"서술형",desc:"A,B,C 나머지 같은 조건 (a-b)⁴×(a-c)³",sumanpeu:"수만프 고1 2회"},
+    {num:"서답3",type:"서답형",score:3.8,unit:"다항식",diff:"중상",qType:"서술형",desc:"f(x) x-1/5로 나누었을 때 xf(x) 나머지",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:4,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"이차방정식 근 유리수 조건 모든 k 값",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:4.2,unit:"다항식",diff:"중상",qType:"서술형",desc:"f(x) 조건 g(7) 값",sumanpeu:"-"},
+    {num:"서답6",type:"서답형",score:4.5,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 근 유리수 조건 고난도",sumanpeu:"-"},
+    {num:"서답7",type:"서답형",score:4.8,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 고난도 응용 서술",sumanpeu:"-"},
+    {num:"서답8",type:"서답형",score:5,unit:"다항식",diff:"상",qType:"서술형",desc:"고난도 다항식 조건 나머지 구하기",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:9,color:"#3949ab"},{name:"복소수",count:3,color:"#7b1fa2"},{name:"이차방정식",count:9,color:"#c62828"},{name:"이차방정식·이차함수",count:3,color:"#e65100"}],
+  diffStats:[{label:"하",count:1,color:"#4caf50"},{label:"중하",count:3,color:"#8bc34a"},{label:"중",count:3,color:"#ff9800"},{label:"중상",count:8,color:"#f44336"},{label:"상",count:9,color:"#9c27b0"}],
+  comments:[
+    "선택형 16문항+서답형 8문항 구성, 공통수학1 과목. 4월 28일 시행.",
+    "상·중상 난이도 비율이 70%를 초과하여 매우 높은 난이도의 시험이다.",
+    "다항식과 방정식 단원이 고르게 출제되었으며, 복소수·이차방정식·이차함수 연계 문항이 다수.",
+    "서답형 8문항 모두 중~상 수준으로 풀이 과정의 완성도가 매우 중요하다.",
+    "수만프 고1 1회, 2회 유사 문항이 3개 확인된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"복소수 덧셈 (3+2i)+(4+8i)",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"복소수 기본 계산"},
+    {examNum:"3번",desc:"이차방정식 실근 자연수 a 개수",sumanpeu:"수만프 고1 2회 유사",sumanpeuDesc:"이차방정식 실근 조건"},
+    {examNum:"서답2",desc:"나머지 같은 조건 식 값",sumanpeu:"수만프 고1 2회 유사",sumanpeuDesc:"나머지정리 복합"},
+  ],
+};
+
+// ─── 고1 세화여자고등학교 (공통수학2) ───
+SCHOOL_DATA["고1_세화여자고등학교(공통수학2)"] = {
+  school:"세화여자고등학교", grade:"고1", subject:"공통수학2",
+  examDate:"4월 27일", pagesInFile:"106~109",
+  scope:"도형의 방정식(평면좌표, 직선의 방정식, 원의 방정식, 도형의 이동) + 집합",
+  totalQ:22, mcCount:16, saCount:5, essayCount:1,
+  mcPoints:70, saPoints:22, essayPoints:8, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.7,unit:"직선의 방정식",diff:"하",qType:"계산형",desc:"수직 조건으로 직선의 방정식 → a+b",sumanpeu:"수만프 고1 2회"},
+    {num:"2",type:"선택형",score:3.8,unit:"도형의 이동",diff:"하",qType:"계산형",desc:"대칭이동 후 평행이동 → 점의 좌표",sumanpeu:"수만프 고1 7회"},
+    {num:"3",type:"선택형",score:3.9,unit:"원의 방정식",diff:"중하",qType:"계산형",desc:"원 위의 점에서의 접선 → k값",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4.0,unit:"평면좌표",diff:"중",qType:"계산형",desc:"내분점과 무게중심 → a+b",sumanpeu:"수만프 고1 5회"},
+    {num:"5",type:"선택형",score:4.0,unit:"원의 방정식",diff:"중",qType:"응용형",desc:"평행이동 후 y축 접 조건 → a의 합",sumanpeu:"수만프 고1 2회"},
+    {num:"6",type:"선택형",score:4.1,unit:"집합",diff:"중",qType:"추론형",desc:"U의 부분집합 중 A={1,2,3}과 서로소인 집합 개수",sumanpeu:"부교재 유사"},
+    {num:"7",type:"선택형",score:4.2,unit:"집합",diff:"중",qType:"추론형",desc:"n(A∩B)=1 만족하는 10이하 자연수 k의 합",sumanpeu:"부교재 유사"},
+    {num:"8",type:"선택형",score:4.3,unit:"직선의 방정식",diff:"중",qType:"응용형",desc:"평행한 두 직선이 x축과 만나는 점 AB 길이",sumanpeu:"수만프 고1 2회"},
+    {num:"9",type:"선택형",score:4.4,unit:"집합",diff:"중상",qType:"추론형",desc:"전체집합 두 부분집합 조건 B의 모든 원소의 합",sumanpeu:"수만프 고1 7회"},
+    {num:"10",type:"선택형",score:4.5,unit:"도형의 이동",diff:"중상",qType:"응용형",desc:"대칭·평행이동 후 직선 y절편 조건 b/a",sumanpeu:"수만프 고1 1회"},
+    {num:"11",type:"선택형",score:4.6,unit:"평면좌표",diff:"중상",qType:"응용형",desc:"내분점 P,Q, PQ=6 → 삼각형 APQ 넓이",sumanpeu:"부교재 유사"},
+    {num:"12",type:"선택형",score:4.7,unit:"도형의 이동",diff:"중상",qType:"응용형",desc:"f(y+1, 1-x)=0 도형 → 제1사분면 넓이",sumanpeu:"부교재 유사"},
+    {num:"13",type:"선택형",score:4.8,unit:"직선의 방정식",diff:"상",qType:"복합형",desc:"직선 조건 (가)(나)(다) → 직선 l의 기울기",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.9,unit:"평면좌표",diff:"상",qType:"복합형",desc:"OC₁C₂ 넓이 최댓값 5/3 조건 → m+n",sumanpeu:"부교재 유사"},
+    {num:"15",type:"선택형",score:5.0,unit:"원의 방정식",diff:"상",qType:"복합형",desc:"원 위의 점 P(a,b), 식의 최댓값 M·최솟값 m → M-m",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:5.1,unit:"집합",diff:"상",qType:"추론형",desc:"합집합 원소합=59, A∩B={8,11} → A의 원소 합",sumanpeu:"수만프 고1 6회"},
+    {num:"단답1",type:"단답형",score:4.0,unit:"평면좌표",diff:"중",qType:"응용형",desc:"AP+PQ+QB 최솟값=k → k²",sumanpeu:"부교재 유사"},
+    {num:"단답2",type:"단답형",score:4.2,unit:"집합",diff:"중",qType:"응용형",desc:"영화 A·B·C 관람 조건 → 한 영화만 관람한 회원 수",sumanpeu:"부교재 유사"},
+    {num:"단답3",type:"단답형",score:4.4,unit:"원의 방정식",diff:"중상",qType:"응용형",desc:"원 위 P 움직일 때 삼각형 PAB 무게중심과 직선 AB 거리 최솟값",sumanpeu:"부교재 유사"},
+    {num:"단답4",type:"단답형",score:4.6,unit:"도형의 이동",diff:"상",qType:"복합형",desc:"x축 대칭 직선 l', AB 삼등분 조건 → 2a-4b",sumanpeu:"-"},
+    {num:"단답5",type:"단답형",score:4.8,unit:"집합",diff:"상",qType:"추론형",desc:"부분집합 X 조건 (가)(나), X의 개수=42 → k의 합",sumanpeu:"부교재 유사"},
+    {num:"서술형",type:"서술형",score:8.0,unit:"직선의 방정식·원의 방정식",diff:"상",qType:"서술형",desc:"(1) 점과 직선 거리 최대 k값 (2) 직선과 원 서로 다른 두 교점 → 정수 a 개수",sumanpeu:"수만프 고1 3회"},
+  ],
+  unitStats:[{name:"평면좌표",count:4,color:"#3949ab"},{name:"직선의 방정식",count:3,color:"#1565c0"},{name:"원의 방정식",count:4,color:"#0277bd"},{name:"도형의 이동",count:4,color:"#00838f"},{name:"집합",count:6,color:"#2e7d32"},{name:"복합",count:1,color:"#6a1b9a"}],
+  diffStats:[{label:"하",count:2,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:7,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:6,color:"#9c27b0"}],
+  comments:[
+    "전체적인 난이도는 중~상 수준으로 높게 출제되었으며, 조건 분석과 복합적 사고를 요구하는 문항이 다수였다.",
+    "도형의 방정식 단원(평면좌표·직선·원·도형의 이동)이 전체 22문항 중 약 14문항을 차지하여 압도적인 출제 비중을 보였다.",
+    "집합 단원에서는 단순 원소 나열을 넘어 조건부 부분집합 개수, 합집합·교집합 조건 복합 문제가 집중 출제되었다.",
+    "도형의 이동에서 대칭·평행이동 복합 적용 및 f(x,y)=0 도형의 이동 유형이 새롭게 출제되었다.",
+    "수만프 고1 1~7회 유사 문항이 7문항 이상으로 연계율이 매우 높다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"수직 조건 직선 → a+b",sumanpeu:"수만프 고1 2회 5번 유사",sumanpeuDesc:"직선 수직 조건 k값"},
+    {examNum:"2번",desc:"대칭이동 후 평행이동 → Q좌표",sumanpeu:"수만프 고1 7회 9번 유사",sumanpeuDesc:"평행이동 좌표 계산"},
+    {examNum:"4번",desc:"내분점과 무게중심 → a+b",sumanpeu:"수만프 고1 5회 9번 유사",sumanpeuDesc:"내분점 무게중심 조건"},
+    {examNum:"5번",desc:"y축 접 조건 → a의 합",sumanpeu:"수만프 고1 2회 13번 유사",sumanpeuDesc:"원 평행이동 접선 조건"},
+    {examNum:"8번",desc:"평행 두 직선 x축 교점 AB 길이",sumanpeu:"수만프 고1 2회 16번 유사",sumanpeuDesc:"직선 거리 서논술"},
+    {examNum:"9번",desc:"전체집합 두 부분집합 B의 원소합",sumanpeu:"수만프 고1 7회 유사",sumanpeuDesc:"집합 조건 추론"},
+    {examNum:"10번",desc:"대칭·평행이동 후 y절편 조건",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"도형 이동 복합"},
+    {examNum:"16번",desc:"합집합 원소합=59, A∩B={8,11}",sumanpeu:"수만프 고1 6회 유사",sumanpeuDesc:"집합 원소 조건"},
+    {examNum:"서술형",desc:"직선·원 복합 서술형",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"직선·원 복합 서술"},
+  ],
+};
+
+// ─── 고1 세화여자고등학교 (공통수학1) ───
+SCHOOL_DATA["고1_세화여자고등학교(공통수학1)"] = {
+  school:"세화여자고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 27일", pagesInFile:"110~117",
+  scope:"다항식(다항식 연산, 항등식과 나머지정리) + 방정식과 부등식(복소수, 이차방정식, 이차방정식과 이차함수)",
+  totalQ:22, mcCount:16, saCount:5, essayCount:1,
+  mcPoints:70, saPoints:22, essayPoints:8, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.6,unit:"다항식",diff:"중",qType:"계산형",desc:"두 다항식 A,B에 대해 A+B 전개식 x² 계수",sumanpeu:"수만프 고1 1회"},
+    {num:"2",type:"선택형",score:3.7,unit:"다항식",diff:"중하",qType:"계산형",desc:"ax⁴+4x+b를 (x-1)²으로 나눌 때 Q(-1) 값",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.8,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"f(-2x+p)=0 두 근 곱 12 → p",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.0,unit:"다항식",diff:"중하",qType:"계산형",desc:"원기둥 모양 수조 조건 x 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4.0,unit:"다항식",diff:"중하",qType:"계산형",desc:"두 집합 A,B 전개식 x⁴ 계수",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4.1,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"U={x|x는 12의 약수} A={1,2,3}과 서로소인 집합 개수",sumanpeu:"부교재 유사"},
+    {num:"7",type:"선택형",score:4.2,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"n(A∩B)=1 만족 10이하 자연수 k의 합",sumanpeu:"부교재 유사"},
+    {num:"8",type:"선택형",score:4.3,unit:"다항식",diff:"중하",qType:"계산형",desc:"직선 3x-4y+5=0과 평행하고 거리 2인 두 직선 AB 길이",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"전체집합 두 부분집합 조건 B의 원소의 합",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4.5,unit:"다항식",diff:"중상",qType:"응용형",desc:"직선 평행이동 후 y절편 조건 b/a",sumanpeu:"수만프 고1 1회"},
+    {num:"11",type:"선택형",score:4.6,unit:"다항식",diff:"중상",qType:"응용형",desc:"내분점 P,Q, PQ=6 삼각형 APQ 넓이",sumanpeu:"부교재 유사"},
+    {num:"12",type:"선택형",score:4.7,unit:"방정식과 부등식",diff:"중상",qType:"응용형",desc:"f(y+1,1-x)=0 도형 제1사분면 넓이",sumanpeu:"부교재 유사"},
+    {num:"13",type:"선택형",score:4.8,unit:"다항식",diff:"상",qType:"복합형",desc:"이차방정식 실근 갖는 양수 k 개수",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.9,unit:"다항식",diff:"상",qType:"복합형",desc:"이차방정식 판별식 조건 p+q",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:5.0,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 복합 고난도",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:5.1,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"집합 원소합=59, 교집합={8,11} A의 원소 합",sumanpeu:"수만프 고1 6회"},
+    {num:"단답1",type:"단답형",score:3.8,unit:"다항식",diff:"중",qType:"서술형",desc:"이차방정식 조건 실수 k 값",sumanpeu:"-"},
+    {num:"단답2",type:"단답형",score:4.0,unit:"다항식",diff:"중상",qType:"서술형",desc:"삼차식 f(x) 이차방정식 나머지 구하기",sumanpeu:"-"},
+    {num:"단답3",type:"단답형",score:4.4,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"최고차항의 계수 0이 아닌 다항식 f(x) 조건 상수 p 값",sumanpeu:"-"},
+    {num:"단답4",type:"단답형",score:4.8,unit:"다항식",diff:"상",qType:"서술형",desc:"f(k)+f(k+1)+f(k+2)+f(k+3)=160이 성립하는 모든 자연수 k의 합",sumanpeu:"-"},
+    {num:"단답5",type:"단답형",score:5.0,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"최고차항 a인 이차다항식 f(x) 조건 f(-1)-10a 값",sumanpeu:"-"},
+    {num:"서술형",type:"서술형",score:8.0,unit:"다항식·방정식",diff:"상",qType:"서술형",desc:"(1) 점과 직선 거리 최대 k값 (2) 이차방정식 복합 서술",sumanpeu:"수만프 고1 3회"},
+  ],
+  unitStats:[{name:"다항식",count:9,color:"#3949ab"},{name:"방정식과 부등식",count:9,color:"#c62828"},{name:"복합",count:4,color:"#6a1b9a"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:4,color:"#8bc34a"},{label:"중",count:5,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:7,color:"#9c27b0"}],
+  comments:[
+    "공통수학1 시험으로, 다항식과 방정식·부등식 단원이 균등하게 출제되었다. 4월 27일 시행.",
+    "상 난이도 비율이 32%로 매우 높고, 하 난이도 문항이 없어 전체적으로 고난도 시험이다.",
+    "이차방정식·판별식·나머지정리 관련 복합 문항이 단답형·서술형에 집중 출제되었다.",
+    "수만프 고1 1회, 3회, 6회 유사 문항이 4문항 확인된다.",
+    "세화여고 공통수학2 시험과 같은 날(4월 27일)에 시행되었으며 두 과목 모두 높은 난이도를 보였다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"다항식 A+B 전개식 x² 계수",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"다항식 연산 계산"},
+    {examNum:"10번",desc:"직선 평행이동 후 y절편 조건",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"직선 이동 응용"},
+    {examNum:"16번",desc:"집합 원소합=59, 교집합 조건",sumanpeu:"수만프 고1 6회 유사",sumanpeuDesc:"집합 원소 조건"},
+    {examNum:"서술형",desc:"이차방정식 복합 서술",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"고난도 서술형"},
+  ],
+};
+
+// ─── 고1 상문고등학교 ───
+SCHOOL_DATA["고1_상문고등학교"] = {
+  school:"상문고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 23일", pagesInFile:"118~125",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 이차방정식과 이차함수)",
+  totalQ:22, mcCount:16, saCount:6, essayCount:0,
+  mcPoints:60, saPoints:40, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"방정식과 부등식",diff:"중하",qType:"계산형",desc:"(1+4i)-(3+2i) 간단히 (i=√-1)",sumanpeu:"수만프 고1 3회"},
+    {num:"2",type:"선택형",score:3.1,unit:"다항식",diff:"중하",qType:"계산형",desc:"다항식 4x+x²+2를 차순으로 정리 □에 들어갈 말",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.2,unit:"다항식",diff:"하",qType:"개념확인형",desc:"다항식 곱셈에 대한 성질 옳은 것",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.3,unit:"방정식과 부등식",diff:"중하",qType:"계산형",desc:"이차방정식 x²-2x-1=0 두 근 α,β, α²+β² 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.4,unit:"다항식",diff:"중",qType:"계산형",desc:"x-y=3, xy=-2일 때 x²+y² 값",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"이차방정식 서로 다른 두 허근 k 범위",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:3.6,unit:"방정식과 부등식",diff:"중",qType:"계산형",desc:"이차함수와 직선의 위치 관계",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:3.7,unit:"다항식",diff:"중상",qType:"계산형",desc:"a²+b²+c²+2ab-2bc-2ca 인수분해",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3.8,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"a+bi 복소수 조건 보기 옳은 것",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3.9,unit:"다항식",diff:"중상",qType:"계산형",desc:"다항식 A를 B로 나누었을 때 몫·나머지 옳은 것 모두",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.0,unit:"다항식",diff:"중",qType:"계산형",desc:"이차방정식 두 근 f(α)=f(β) f(1) 값",sumanpeu:"수만프 고1 3회"},
+    {num:"12",type:"선택형",score:4.1,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"a+b=-c, a²+b²=4-c² 식 값",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.2,unit:"다항식",diff:"중상",qType:"응용형",desc:"y=f(x) 조건 y=x+k 만나는 정수 k 최솟값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.3,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"이차방정식 중근 실수 k 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"중상",qType:"응용형",desc:"α+2β=1 p+q 값",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4.5,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"50이하 자연수 m,n 조건 m+n 최댓값",sumanpeu:"-"},
+    {num:"서논1",type:"서술형",score:3.5,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"실수 a,b 조건 |a-b-2|-|a|+|b-2|",sumanpeu:"수만프 고1 3회"},
+    {num:"서논2",type:"서술형",score:4.0,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"이차방정식 두 실근 조건 서술",sumanpeu:"-"},
+    {num:"서논3",type:"서술형",score:4.5,unit:"다항식",diff:"상",qType:"서술형",desc:"다항식 조건 나머지 구하기",sumanpeu:"-"},
+    {num:"서논4",type:"서술형",score:5.0,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 조건 식 값",sumanpeu:"-"},
+    {num:"서논5",type:"서술형",score:5.5,unit:"다항식",diff:"상",qType:"서술형",desc:"조건 a,b 구하기",sumanpeu:"-"},
+    {num:"서논6",type:"서술형",score:6.0,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 고난도 활용",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:8,color:"#3949ab"},{name:"복소수",count:3,color:"#7b1fa2"},{name:"이차방정식",count:9,color:"#c62828"},{name:"이차방정식·이차함수",count:2,color:"#e65100"}],
+  diffStats:[{label:"하",count:1,color:"#4caf50"},{label:"중하",count:3,color:"#8bc34a"},{label:"중",count:4,color:"#ff9800"},{label:"중상",count:8,color:"#f44336"},{label:"상",count:6,color:"#9c27b0"}],
+  comments:[
+    "선택형 16문항+서논술형 6문항 구성, 4월 23일 시행. 과목코드 30.",
+    "상·중상 난이도 비율이 64%로 매우 높고 전체적으로 고난도 시험이다.",
+    "다항식과 이차방정식 단원이 균등하게 출제되었으며 복소수 관련 문항도 포함.",
+    "서논술형 6문항으로 풀이 과정의 정확성이 매우 중요하다.",
+    "수만프 고1 3회 유사 문항이 3개 확인된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"복소수 (1+4i)-(3+2i) 계산",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"복소수 계산"},
+    {examNum:"11번",desc:"이차방정식 두 근 f(α)=f(β) f(1)",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"이차방정식 함수 조건"},
+    {examNum:"서논1",desc:"실수 a,b 조건 절댓값 식",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"복소수 절댓값 서술"},
+  ],
+};
+
+// ─── 고1 서울고등학교 ───
+SCHOOL_DATA["고1_서울고등학교"] = {
+  school:"서울고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"-", pagesInFile:"126~130",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식) + 경우의 수(일부)",
+  totalQ:19, mcCount:13, saCount:5, essayCount:1,
+  mcPoints:65, saPoints:25, essayPoints:10, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:4.4,unit:"다항식",diff:"중",qType:"계산형",desc:"세 다항식 A,B,C 조건 3(A-B)-2(A-C)-2C 식",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:4.4,unit:"다항식",diff:"중",qType:"계산형",desc:"x=1+√2, y=1-√2일 때 식의 값",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4.4,unit:"다항식",diff:"중",qType:"계산형",desc:"x²-3x+2=a(x-1)²+b(x+1)+c에서 a+b+c",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"P(x)를 x+3으로 나눈 몫·나머지 P(2) 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4.4,unit:"다항식",diff:"중",qType:"계산형",desc:"x⁴+5x²+9가 (x²+ax+b)(x²-ax+b)로 인수분해 a+b",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4.4,unit:"경우의 수",diff:"중",qType:"계산형",desc:"(4!×0!)+(5P2+6C4) 값",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"세 실수 x,y,z 조건 xyz=p/q, p+q 값",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4.4,unit:"다항식",diff:"중상",qType:"응용형",desc:"이차방정식 두 근 각 제곱 이용 계수 조건",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"복소수 z 조건 옳은 것",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4.4,unit:"다항식",diff:"중상",qType:"응용형",desc:"P(x+1)을 (x+2)(x-1)로 나눈 나머지 R(3) 값",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.4,unit:"다항식",diff:"중상",qType:"응용형",desc:"(x²-6x+5)(x²-2x-3)+a 완전제곱식 a 값",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"50이하 자연수 m,n 조건 m+n 최댓값",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"이차방정식·이차함수 복합 고난도",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:4.4,unit:"다항식",diff:"중",qType:"서술형",desc:"다항식 항등식 a+2b+c",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:4.4,unit:"다항식",diff:"중상",qType:"서술형",desc:"삼차식 조건 잘못 나눈 경우 복원",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:5.5,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"이차방정식 근과 계수 관계 활용",sumanpeu:"수만프 고1 3회"},
+    {num:"서답4",type:"서답형",score:5.5,unit:"다항식",diff:"상",qType:"서술형",desc:"다항식 고난도 조건 나머지",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:5.2,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 고난도 서술",sumanpeu:"-"},
+    {num:"서술형",type:"서술형",score:10,unit:"다항식·방정식",diff:"상",qType:"서술형",desc:"고난도 복합 서술형 (나머지·조건·이차방정식)",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:10,color:"#3949ab"},{name:"복소수",count:2,color:"#7b1fa2"},{name:"이차방정식",count:4,color:"#c62828"},{name:"경우의 수",count:1,color:"#e65100"},{name:"복합",count:2,color:"#6a1b9a"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:6,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:7,color:"#9c27b0"}],
+  comments:[
+    "선택형 13문항+서답형 5문항+서술형 1문항, 총 19문항. 과목코드 02.",
+    "하·중하 난이도 문항이 없고 중~상 수준으로만 구성된 고난도 시험이다.",
+    "경우의 수·순열·조합 단원도 일부 포함되어 있어 시험 범위가 타 학교보다 넓다.",
+    "서술형 1문항이 10점으로 배점이 높아 해당 문항의 영향력이 크다.",
+    "수만프 고1 3회 유사 문항이 1개 확인된다.",
+  ],
+  connections:[
+    {examNum:"서답3",desc:"이차방정식 근과 계수 관계 활용",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"이차방정식 근 계수 관계"},
+  ],
+};
+
+// ─── 고1 흑석고등학교 ───
+SCHOOL_DATA["고1_흑석고등학교"] = {
+  school:"흑석고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 23일", pagesInFile:"131~136",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 이차방정식과 이차함수)",
+  totalQ:23, mcCount:18, saCount:5, essayCount:0,
+  mcPoints:78, saPoints:22, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.7,unit:"다항식",diff:"중",qType:"계산형",desc:"세 다항식 A,B,C 조건 3(A-B)-2(A-C)-2C",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3.7,unit:"다항식",diff:"중",qType:"계산형",desc:"x=1+√2, y=1-√2 식 계산 중 옳은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.7,unit:"다항식",diff:"중",qType:"계산형",desc:"x²-3x+2=a(x²-1)+b(x+1)+c a+b+c",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.7,unit:"다항식",diff:"중",qType:"계산형",desc:"P(x)를 x+3으로 나눈 몫·나머지, P(2) 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.8,unit:"다항식",diff:"중",qType:"계산형",desc:"x⁴+5x²+9 인수분해 두 양수 a,b a+b",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.9,unit:"방정식과 부등식",diff:"중상",qType:"계산형",desc:"이차방정식 x²-2ax-1=0 실근 자연수 k 개수",sumanpeu:"수만프 고1 1회"},
+    {num:"7",type:"선택형",score:4.0,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"세 실수 x,y,z 조건 xyz=p/q p+q",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4.1,unit:"다항식",diff:"중상",qType:"응용형",desc:"이차방정식 두 근 각 제곱 이차방정식 a+b+c=274",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4.2,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"복소수 z 조건 보기 옳은 것",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4.3,unit:"다항식",diff:"중상",qType:"응용형",desc:"P(x+1)을 (x+2)(x-1)로 나눈 나머지 R(3)",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.4,unit:"다항식",diff:"중상",qType:"응용형",desc:"(x²-6x+5)(x²-2x-3)+a 완전제곱식 a",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.5,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"50이하 자연수 m,n 조건 m+n 최댓값",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.6,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"이차방정식·이차함수 복합 고난도",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.7,unit:"다항식",diff:"상",qType:"복합형",desc:"다항식 고난도 복합 조건",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4.8,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 고난도 복합",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4.9,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 실근 조건 고난도",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:5.0,unit:"다항식",diff:"상",qType:"복합형",desc:"다항식 고난도 나머지 조건",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:5.1,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 고난도",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:3.8,unit:"다항식",diff:"중",qType:"서술형",desc:"항등식 a+2b+c 값",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:4.0,unit:"다항식",diff:"중상",qType:"서술형",desc:"삼차식 조건 f(x) 나머지",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:4.5,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"이차방정식 근 계수 관계 활용",sumanpeu:"수만프 고1 3회"},
+    {num:"서답4",type:"서답형",score:5.0,unit:"다항식",diff:"상",qType:"서술형",desc:"다항식 조건 나머지 구하기",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:4.7,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 고난도 서술",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:10,color:"#3949ab"},{name:"복소수",count:2,color:"#7b1fa2"},{name:"이차방정식",count:9,color:"#c62828"},{name:"이차방정식·이차함수",count:2,color:"#e65100"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:5,color:"#ff9800"},{label:"중상",count:5,color:"#f44336"},{label:"상",count:13,color:"#9c27b0"}],
+  comments:[
+    "선택형 18문항+서답형 5문항 구성, 4월 23일 시행. 과목코드 02.",
+    "상 난이도 비율이 57%로 분석된 학교 중 가장 높은 수준의 시험이다.",
+    "하·중하 난이도 문항이 없어 전체적으로 매우 어렵게 출제되었다.",
+    "다항식과 이차방정식 단원이 균등하게 출제되었으며 복합 고난도 문항이 다수이다.",
+    "수만프 고1 1회, 3회 유사 문항이 2개 확인된다.",
+  ],
+  connections:[
+    {examNum:"6번",desc:"이차방정식 실근 자연수 k 개수",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"이차방정식 실근 조건"},
+    {examNum:"서답3",desc:"이차방정식 근 계수 관계",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"근과 계수의 관계"},
+  ],
+};
+
+// ─── 고1 세화고등학교 ───
+SCHOOL_DATA["고1_세화고등학교"] = {
+  school:"세화고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 27일", pagesInFile:"137~143",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 이차방정식과 이차함수)",
+  totalQ:21, mcCount:12, saCount:9, essayCount:0,
+  mcPoints:50, saPoints:50, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중하",qType:"계산형",desc:"방정식 x³+ax²+bx-2=0의 한 근이 i일 때 a+b",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3.6,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 덧셈·뺄셈 결과 옳은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.8,unit:"다항식",diff:"중",qType:"계산형",desc:"P(x)=2x³-3x²+x+h를 x-3으로 나눈 나머지",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.9,unit:"다항식",diff:"중",qType:"추론형",desc:"a,b,c에 관계없이 항상 성립하는 등식 아닌 것",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4.0,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"방정식 x⁴-6x³+11x²-6x=0의 해 아닌 것",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"이차방정식 서로 다른 두 허근 k 범위",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:3.6,unit:"방정식과 부등식",diff:"상",qType:"추론형",desc:"이차함수 그래프와 직선의 위치 관계",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:3.7,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 복합 고난도",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3.8,unit:"다항식",diff:"중상",qType:"복합형",desc:"복소수 a+bi 조건 보기 옳은 것",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3.9,unit:"다항식",diff:"중상",qType:"복합형",desc:"다항식 복합 고난도",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.6,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차방정식 실근 조건 고난도",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.7,unit:"다항식",diff:"상",qType:"복합형",desc:"다항식 고난도 조건",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:3.5,unit:"다항식",diff:"중",qType:"서술형",desc:"다항식 연산 조건 a+b",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:4.0,unit:"다항식",diff:"중상",qType:"서술형",desc:"삼차식 f(x) 잘못 나눈 경우 복원",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:4.5,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"이차방정식 α,β 근 조건 서술",sumanpeu:"수만프 고1 3회"},
+    {num:"서답4",type:"서답형",score:5.8,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"다항식 f(x) 조건 f(-2)-10a 값",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:6.1,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"|x⁴-27x²+121|의 값이 소수일 때 가능한 값 합",sumanpeu:"-"},
+    {num:"서답6",type:"서답형",score:6.2,unit:"다항식",diff:"상",qType:"서술형",desc:"두 정수 a,b ab의 최솟값·최댓값 M+m 값",sumanpeu:"-"},
+    {num:"서답7",type:"서답형",score:3.8,unit:"다항식",diff:"중상",qType:"서술형",desc:"실수 k에 대해 이차다항식 f(x) f(-1)-10a 값",sumanpeu:"-"},
+    {num:"서답8",type:"서답형",score:6.3,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 실근 조건 복합 고난도 서술",sumanpeu:"-"},
+    {num:"서답9",type:"서답형",score:5.6,unit:"다항식",diff:"상",qType:"서술형",desc:"다항식 복합 조건 서술",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:9,color:"#3949ab"},{name:"복소수",count:2,color:"#7b1fa2"},{name:"이차방정식",count:8,color:"#c62828"},{name:"이차방정식·이차함수",count:2,color:"#e65100"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:1,color:"#8bc34a"},{label:"중",count:5,color:"#ff9800"},{label:"중상",count:5,color:"#f44336"},{label:"상",count:10,color:"#9c27b0"}],
+  comments:[
+    "선택형 12문항+서답형 9문항 구성(50:50). 4월 27일 시행. 과목코드 02.",
+    "서답형 9문항으로 풀이 과정이 전체 배점의 절반을 차지하는 특수한 구조이다.",
+    "상 난이도 비율이 48%로 매우 높고 고난도 서술형이 집중되어 있다.",
+    "수만프 고1 3회 유사 문항이 1개(서답3번) 확인된다.",
+    "이차방정식 절댓값·부등식 조건 고난도 서술형이 특징적으로 출제되었다.",
+  ],
+  connections:[
+    {examNum:"서답3",desc:"이차방정식 α,β 근 조건",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"이차방정식 근 계수 관계"},
+  ],
+};
+
+// ─── 고1 동덕여자고등학교 ───
+SCHOOL_DATA["고1_동덕여자고등학교"] = {
+  school:"동덕여자고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 23일", pagesInFile:"144~149",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 삼차방정식)",
+  totalQ:19, mcCount:14, saCount:5, essayCount:0,
+  mcPoints:60, saPoints:40, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중",qType:"계산형",desc:"(1+4i)-(3+2i) 결과",sumanpeu:"수만프 고1 3회"},
+    {num:"2",type:"선택형",score:3.5,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 x⁴+5x²+9 인수분해 a+b",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"이차방정식 x²-x+1+a=0 실근 자연수 a 개수",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중상",qType:"계산형",desc:"복소수 αᾱ-αβ̄-ᾱβ+ββ̄의 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"방정식과 부등식",diff:"중상",qType:"계산형",desc:"복소수 z=(1+2i)x+(5+3i)x+6-2i (z≠0) 실수 x 값",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"다항식",diff:"중상",qType:"응용형",desc:"이차방정식 실근 갖는 범위",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"다항식",diff:"상",qType:"추론형",desc:"직선 y=ax-2와 이차함수 두 점 서로 다르게 만남 a,b 최솟값",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차함수 그래프와 직선 두 점 A,B 최솟값 k",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 f(x)=x⁸+1을 x-1로 나눈 몫 P(x), P(2) 값",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"다항식",diff:"중상",qType:"계산형",desc:"이차방정식 두 실근 α/β+β/α=6/5 k²",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.6,unit:"다항식",diff:"중상",qType:"응용형",desc:"삼차방정식 실근 m,n 조건 최솟값",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.7,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"삼차방정식 한 근 a, 사차방정식 f(x)=0 조건 g(1) 나머지 합",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.7,unit:"다항식",diff:"상",qType:"추론형",desc:"삼차방정식 두 근 1/a, 1/8 정삼각형 꼭짓점 a-b 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.9,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"두 조건 만족 두 정수 a,b M+m 값",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:6.2,unit:"다항식",diff:"중상",qType:"서술형",desc:"복소수 z 조건 나머지 구하기 과정 서술",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:6.3,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"세 다항식 조건 A(x),B(x) 구하기, 이를 이용한 값 계산",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:6,unit:"다항식",diff:"상",qType:"서술형",desc:"삼차방정식 조건 이차방정식 두 실근 정삼각형 변 가능 순서쌍 개수",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:6,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 α,β 조건 이차방정식 두 근 조건 서술",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:5.5,unit:"다항식",diff:"상",qType:"서술형",desc:"삼각형 ABC 세 변 길이 조건 가능 순서쌍 개수",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:8,color:"#3949ab"},{name:"복소수",count:3,color:"#7b1fa2"},{name:"이차방정식",count:5,color:"#c62828"},{name:"삼차방정식",count:3,color:"#e65100"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:4,color:"#ff9800"},{label:"중상",count:6,color:"#f44336"},{label:"상",count:9,color:"#9c27b0"}],
+  comments:[
+    "선택형 14문항+서답형 5문항 구성. 4월 23일 시행. 공통수학1 [03] 과목코드.",
+    "상 난이도 비율이 47%, 하·중하 없어 매우 고난도 시험이다.",
+    "삼차방정식 관련 문항이 포함되어 있어 시험 범위가 타 학교보다 넓다.",
+    "서답형 5문항 모두 고난도(중상·상)로 수험생에게 상당한 부담이 되는 구성이다.",
+    "수만프 고1 3회 유사 문항이 1개 확인된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"복소수 (1+4i)-(3+2i)",sumanpeu:"수만프 고1 3회 유사",sumanpeuDesc:"복소수 기본 계산"},
+  ],
+};
+
+// ─── 고1 용산고등학교 ───
+SCHOOL_DATA["고1_용산고등학교"] = {
+  school:"용산고등학교", grade:"고1", subject:"공통수학1",
+  examDate:"4월 23일", pagesInFile:"150~156",
+  scope:"다항식 + 방정식과 부등식(복소수, 이차방정식, 삼차·사차방정식)",
+  totalQ:24, mcCount:18, saCount:6, essayCount:0,
+  mcPoints:70, saPoints:30, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"다항식",diff:"중",qType:"계산형",desc:"세 다항식 A,B,C 조건 (A-4B)+2(2B+C) 식",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3.1,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 x⁴+2x³-13x²-14x+24의 인수가 아닌 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.2,unit:"방정식과 부등식",diff:"중",qType:"추론형",desc:"이차방정식 x²-x-1+a=0 실근 자연수 a 개수",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3.3,unit:"방정식과 부등식",diff:"중상",qType:"계산형",desc:"복소수 αᾱ-αβ̄-ᾱβ+ββ̄의 값",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3.4,unit:"방정식과 부등식",diff:"중상",qType:"계산형",desc:"복소수 α=3+2i, β=5-i의 조건 식",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3.5,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"복소수 z=(1+2i)x+(5+3i)x+6-2i 실수 x 값",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:3.6,unit:"다항식",diff:"상",qType:"추론형",desc:"직선 y=ax-2와 이차함수 두 점 만남 a,b 최솟값",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:3.7,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"이차함수와 직선 두 점 A,B 조건 최솟값 k",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3.8,unit:"다항식",diff:"중",qType:"계산형",desc:"nⁿ⁴-1/(n⁴+n²+1) 값",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3.9,unit:"다항식",diff:"중상",qType:"계산형",desc:"이차방정식 두 실근 α/β+β/α=6/5 k²",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4.0,unit:"다항식",diff:"중상",qType:"응용형",desc:"삼차방정식 실근 m,n 최솟값",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4.1,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"사차방정식 근 조건 복합 고난도",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4.2,unit:"다항식",diff:"상",qType:"추론형",desc:"삼차방정식 두 근 조건 a-b 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4.3,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"두 조건 만족 두 정수 a,b M+m 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4.4,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"이차방정식 이차함수 직선 두 점 만남 최솟값",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4.5,unit:"다항식",diff:"상",qType:"복합형",desc:"고난도 다항식 조건 추론",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4.6,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"고난도 방정식 복합 조건",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4.7,unit:"다항식",diff:"상",qType:"복합형",desc:"다항식 고난도 복합",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:3.3,unit:"다항식",diff:"중",qType:"서술형",desc:"복소수 z 조건 나머지 구하기",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:3.4,unit:"방정식과 부등식",diff:"중상",qType:"서술형",desc:"세 다항식 f,g,Q 조건 A(x),B(x) 구하기",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:5.5,unit:"다항식",diff:"상",qType:"서술형",desc:"삼차방정식 조건 정삼각형 변 조건 순서쌍 개수",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:5.6,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"이차방정식 α,β 조건 서술",sumanpeu:"-"},
+    {num:"서답5",type:"서답형",score:6.0,unit:"다항식",diff:"상",qType:"서술형",desc:"자연수 n에 대해 f_n(x) 조건 A,B,C,D 값 구하기",sumanpeu:"-"},
+    {num:"서답6",type:"서답형",score:6.2,unit:"방정식과 부등식",diff:"상",qType:"서술형",desc:"최고차항 계수 양수 a인 이차다항식 Q(x) 조건 나머지 합",sumanpeu:"-"},
+  ],
+  unitStats:[{name:"다항식",count:10,color:"#3949ab"},{name:"복소수",count:4,color:"#7b1fa2"},{name:"이차방정식",count:7,color:"#c62828"},{name:"삼차·사차방정식",count:3,color:"#e65100"}],
+  diffStats:[{label:"하",count:0,color:"#4caf50"},{label:"중하",count:0,color:"#8bc34a"},{label:"중",count:4,color:"#ff9800"},{label:"중상",count:7,color:"#f44336"},{label:"상",count:13,color:"#9c27b0"}],
+  comments:[
+    "선택형 18문항+서답형 6문항 구성(총 24문항 100점). 4월 23일 시행. 과학중점과정, 과목코드 02.",
+    "상 난이도 비율이 54%로 분석된 학교 중 최고 수준의 시험 중 하나이다.",
+    "삼차·사차방정식 문항이 포함되어 있어 공통수학1 범위를 넘는 고난도 문항이 출제된 것으로 보인다.",
+    "서답형 6문항 모두 중상~상 수준으로 구성되어 있다.",
+    "복소수 절댓값·켤레복소수 관련 문항이 다수 출제되었다.",
+  ],
+  connections:[],
+};
+
+
+/* ─── SCHOOL DIFFICULTY RANKING ─── */
+
+// ═══ 신규 7개 학교 데이터 ═══
+
+// ─── 중3 서일중학교 (pp.12~16) ───
+SCHOOL_DATA["중3_서일중학교"] = {
+  school:"서일중학교", grade:"중3", subject:"수학", examDate:"4월 30일", pagesInFile:"12~16",
+  scope:"제곱근과 실수 + 무리수와 실수 + 다항식의 인수분해",
+  totalQ:22, mcCount:22, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:1,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"수 중에서 무리수의 개수",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:1,unit:"다항식의 인수분해",diff:"하",qType:"계산형",desc:"xy-x²y의 인수가 아닌 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:1.2,unit:"제곱근과 실수",diff:"중하",qType:"계산형",desc:"a=√2, b=√5일 때 √(a²-4a+4)+√(b²-4b+4) 간단히",sumanpeu:"수만프 중3 2회"},
+    {num:"4",type:"선택형",score:1.2,unit:"다항식의 인수분해",diff:"중하",qType:"계산형",desc:"식을 전개한 것으로 옳지 않은 것",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:1.2,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"직사각형 A와 정사각형 B 넓이 같을 때 a 값",sumanpeu:"부교재 유사"},
+    {num:"6",type:"선택형",score:1.2,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"네 실수 a,b,c,d 대소관계 옳은 것",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:1.2,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"두 주사위 눈 a,b에서 (a√11+b)/(√11+2)가 유리수일 확률",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:1.2,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"1~10 카드 두 번 뽑아 √a+√b 유리수가 될 경우의 수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"중상",qType:"응용형",desc:"FG=4, GH=DH=2인 직육면체에서 삼각형 BGD 넓이",sumanpeu:"부교재 유사"},
+    {num:"10",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"중상",qType:"응용형",desc:"중심 같은 세 원 반지름 5,11,21cm 색칠 부분 넓이",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"자연수 n에 대해 n²-12n+27의 값이 소수가 되도록 하는 n의 합",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"양의 실수 x에 대해 f(x)=√(x/3)이상의 자연수 중 최솟값 → f(1)+f(2)+…+f(20)",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"f(n)=1/(√n+√(n+2)), f(1)+f(2)+…+f(48) 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"x,y 유리화 조건에서 x/y+y/x 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:1.4,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"두 주머니 A(5장),B(6장) 카드 각 1장 뽑아 x²-ax+b 완전제곱식 확률",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:1.4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"두 다항식 2x²+ax-6, 3x²+bx-15 계수 정수 일차식 공통인수 a+b",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"한 눈금 1인 모눈종이 위 수직선과 두 정사각형 조건 a+p+q+e 값",sumanpeu:"부교재 유사"},
+    {num:"18",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"200이하 자연수 n에 대해 √n,√2n,…,√10n 이 모두 무리수가 되도록 하는 n의 개수",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"√(na)가 자연수 되도록 가장 작은 자연수 a=f(n), 300이하 n,m에 f(n)×f(m)=9 → 순서쌍 (n,m) 개수",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"a<b<c인 세 자연수 (c+a)(c-a)-b(2a+b)=20일 때 a²+b²+c² 값",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"√(9x²+18x+8)의 정수 부분 f(x), 소수 부분 g(x), g(k)-6k+4/g(k)=-34일 때 f(k)+k² 값",sumanpeu:"수만프 중3 3회"},
+    {num:"22",type:"선택형",score:1.6,unit:"제곱근과 실수",diff:"상",qType:"복합형",desc:"100이하 자연수 n과 두 정수 a,b 조건에서 b-a의 최솟값과 최댓값의 합",sumanpeu:"-"},
+  ],
+  unitStats:[
+    {name:"제곱근과 실수",count:18,color:"#3949ab"},
+    {name:"다항식의 인수분해",count:4,color:"#1565c0"},
+  ],
+  diffStats:[
+    {label:"하",count:2,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:4,color:"#ff9800"},
+    {label:"중상",count:7,color:"#f44336"},
+    {label:"상",count:7,color:"#9c27b0"},
+  ],
+  comments:[
+    "전체 22문항 선택형, 배점이 1점·1.2점·1.4점·1.6점으로 단계별로 증가하는 독특한 구조. 4월 30일 시행.",
+    "제곱근과 실수 단원이 18문항으로 압도적이며, 상 난이도가 32%로 분석 학교 중 중3에서 가장 어려운 시험이다.",
+    "중상·상 난이도 합계가 64%에 달해 상위권 학생 변별이 뚜렷한 시험이다.",
+    "확률·부등식·수열 조건이 결합된 복합형 문항이 다수 출제되어 수학적 사고력을 요구한다.",
+    "수만프 중3 2회·3회 유사 문항과 부교재 연계 문항이 각 2개씩 확인된다.",
+  ],
+  connections:[
+    {examNum:"3번",desc:"a=√2, b=√5 조건 식 간단히",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"무리수 대입 계산"},
+    {examNum:"21번",desc:"√(9x²+18x+8) 정수·소수 부분 복합",sumanpeu:"수만프 중3 3회 유사",sumanpeuDesc:"정수·소수 부분 분리 고난도"},
+  ],
+};
+
+// ─── 중3 오산중학교 (pp.22~24) ───
+SCHOOL_DATA["중3_오산중학교"] = {
+  school:"오산중학교", grade:"중3", subject:"수학", examDate:"4월 27일", pagesInFile:"22~24",
+  scope:"제곱근과 실수 + 다항식의 인수분해",
+  totalQ:25, mcCount:25, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"계산형",desc:"144의 두 제곱근을 각각 a,b라 할 때 √(a-2b)의 양의 제곱근",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:3,unit:"제곱근과 실수",diff:"하",qType:"개념확인형",desc:"그 값이 나머지 넷과 다른 하나",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"추론형",desc:"√(75/a)와 √(108a)가 모두 자연수가 되도록 하는 가장 작은 자연수 a",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중하",qType:"추론형",desc:"A,B 두 개 주사위 동시에 던져 √12ab 자연수가 될 합",sumanpeu:"수만프 중3 1회"},
+    {num:"5",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"-5<-√(2x-1)<-4를 만족시키는 자연수 x의 값이 아닌 것",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"6≤√x<√41을 만족시키는 자연수 x가 아닌 것",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"(가)~(다)의 □ 안에 적절한 부등호를 바르게 나타낸 것",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"추론형",desc:"두 수 √7과 4 사이에 있는 수가 아닌 것",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"√(16/24)+√5/√3+√6/√3을 간단히 하면",sumanpeu:"수만프 중3 1회"},
+    {num:"10",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"2√3-√5×√(-√3)/√12+√6/√3을 간단히 하면",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"삼각형의 넓이와 직사각형의 넓이 서로 같을 때 직사각형 가로의 길이",sumanpeu:"부교재 유사"},
+    {num:"12",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"응용형",desc:"√5.69=2.381일 때 √569.의 값을 소수점 첫째 자리 반올림",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"√27/√3+√(8-√12) = a√b, a+3b 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중",qType:"계산형",desc:"√88=a√2, √3+1/√3=b√3일 때 a+3b 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"넓이가 각각 18㎝², 32㎝², 49㎝²인 세 정사각형 이어 새로운 도형을 만들 때 둘레",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"추론형",desc:"A=6-√3, B=1+2√3, C=3√2일 때 세 수 A,B,C의 대소 관계 옳은 것",sumanpeu:"수만프 중3 2회"},
+    {num:"17",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"계산형",desc:"(2x+y)(x-2y+3)을 전개하여 상수항을 제외한 각 항의 세수의 총합",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"응용형",desc:"직사각형 모양 토지 폭 1m, 2m씩 줄인 후 넓이 표현",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중",qType:"계산형",desc:"x=a(a-3)일 때 (a+1)(a+2)(a-4)(a-5)+4 n의 값 관련 식",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"계산형",desc:"x=2+√5일 때 x²-4x+11의 값",sumanpeu:"수만프 중3 1회"},
+    {num:"21",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"계산형",desc:"다음 중 x²+mx+n의 완전제곱식 되도록 하는 상수 m,n의 값 아닌 것",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:4,unit:"제곱근과 실수",diff:"중상",qType:"계산형",desc:"0<a<1/3일 때 √(1/a²-9/a+a+1/a) 간단히",sumanpeu:"-"},
+    {num:"23",type:"선택형",score:4,unit:"다항식의 인수분해",diff:"중상",qType:"응용형",desc:"두 다항식 x²+7x-b, 2x²-23x+a의 공통 인수가 x-b일 때 a-b 값",sumanpeu:"-"},
+    {num:"24",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"상",qType:"응용형",desc:"윗변 길이 b-1, 아랫변 a인 사다리꼴 넓이 a²-b²-2a+1일 때 높이",sumanpeu:"부교재 유사"},
+    {num:"25",type:"선택형",score:5,unit:"다항식의 인수분해",diff:"상",qType:"추론형",desc:"다음 중 x²-1의 약수가 아닌 것",sumanpeu:"-"},
+  ],
+  unitStats:[
+    {name:"제곱근과 실수",count:14,color:"#3949ab"},
+    {name:"다항식의 인수분해",count:11,color:"#1565c0"},
+  ],
+  diffStats:[
+    {label:"하",count:2,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:12,color:"#ff9800"},
+    {label:"중상",count:7,color:"#f44336"},
+    {label:"상",count:2,color:"#9c27b0"},
+  ],
+  comments:[
+    "25문항 선택형, 배점 3·4·5점 혼합. 4월 27일 시행. 과목코드 05.",
+    "제곱근과 실수 단원(14문항)과 인수분해 단원(11문항)이 균형 있게 출제되었다.",
+    "배점 체계: 2문항×3점=6, 21문항×4점=84, 2문항×5점=10 (합 100점).",
+    "중 난이도가 48%로 주축이며, 중상 28%로 다소 어려운 편이다.",
+    "수만프 중3 1·2회 유사 문항 3개, 부교재 연계 3개가 확인된다.",
+  ],
+  connections:[
+    {examNum:"4번",desc:"두 주사위 √12ab 자연수가 될 합",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"근호 자연수 조건 확률"},
+    {examNum:"9번",desc:"근호 혼합 계산 간단히",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"근호 계산 유형"},
+    {examNum:"16번",desc:"A=6-√3, B=1+2√3, C=3√2 대소",sumanpeu:"수만프 중3 2회 유사",sumanpeuDesc:"세 무리수 대소 관계"},
+    {examNum:"20번",desc:"x=2+√5일 때 x²-4x+11",sumanpeu:"수만프 중3 1회 유사",sumanpeuDesc:"켤레무리수 대입 계산"},
+  ],
+};
+
+// ─── 중2 신반포중학교 (pp.57~64) ───
+SCHOOL_DATA["중2_신반포중학교"] = {
+  school:"신반포중학교", grade:"중2", subject:"수학", examDate:"4월 24일", pagesInFile:"57~64",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 단항식·다항식) + 일차부등식",
+  totalQ:24, mcCount:18, saCount:6, essayCount:0,
+  mcPoints:66, saPoints:34, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"하",qType:"추론형",desc:"<보기>에서 두 번째로 큰 수 고르기",sumanpeu:"-"},
+    {num:"2",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중하",qType:"개념확인형",desc:"<보기>의 분수를 소수로 나타낼 때, 순환마디가 나머지와 다른 하나",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"14/(2×5×a)를 소수로 나타내면 순환소수만 → a값 될 수 있는 한 자리 자연수 개수",sumanpeu:"수만프 중2 1회"},
+    {num:"4",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"개념확인형",desc:"유리수와 순환소수에 대한 설명으로 옳은 것",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:5,unit:"유리수와 순환소수",diff:"중상",qType:"복합형",desc:"<보기> 조건 (가)(나) 만족 두 자리 자연수 n → 두 번째 작은 수와 두 번째 큰 수 각각 a,b → a+b 값",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3,unit:"식의 계산",diff:"중하",qType:"개념확인형",desc:"x와 y에 대한 다항식 계산에서 결과가 다른 하나",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"(12/63)⁵=2^a/(3^b×7^c) 만족 세 자연수 a,b,c → a+b+c 값",sumanpeu:"수만프 중2 6회"},
+    {num:"8",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"1보다 큰 네 자연수 a,b,c,d에서 (x^a·y^b)^d=x^50·y^20·z^30 만족, 두 번째로 작은 수 D → a+b+c 값",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3,unit:"식의 계산",diff:"하",qType:"계산형",desc:"5x-[6y+x-(5x-2(2x-7y))] 계산 ax+by일 때 ab 값",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:5,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"두 양수 x,y에 대해 직사각형 ABCD 조건 S-T=5x²y²+3/2·xy³일 때 ABCF 둘레-삼각형FCD 둘레 차이",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"A=7x²+4x-3-(5x²+3x+3), B=(4x²+8x)÷4/3x일 때 세 상수 a,b,c → 4a+2b+c 값",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"복합형",desc:"홀수 작은→큰 순, 짝수 작은→큰 순 배열 표에서 색칠 부분에서 81¹² 와 같은 값 갖는 수 첫번째 수",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"삼각형 ABC 조건 평면에서 원기둥 만들 때 원기둥의 겉넓이 두 문자 a,b 사용 식",sumanpeu:"부교재 유사"},
+    {num:"14",type:"선택형",score:3,unit:"일차부등식",diff:"중",qType:"계산형",desc:"x의 값이 -3, 1, 0, 1, 4, 5일 때 부등식 2x-2≥5-3x 참이 되게 하는 모든 x의 값의 합",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 0.6(x+3)+2x-19/5<1을 풀면",sumanpeu:"-"},
+    {num:"16",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"상수 a에 대해 x=3이 x에 대한 부등식 x-a(x-1)>2a-1의 해일 때 <보기>에서 옳은 것만",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"응용형",desc:"원가 1600원 펜, 20% 할인 판매 시 원가의 10% 이상 이익을 얻도록 정가를 최소 얼마 이상",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:5,unit:"일차부등식",diff:"상",qType:"복합형",desc:"A→B→C 산책로 길이 10km 두 사람 조건 B와 C 사이 최대 거리",sumanpeu:"-"},
+    {num:"단답1",type:"서답형",score:5,unit:"유리수와 순환소수",diff:"중",qType:"단답형",desc:"기약분수를 소수로 나타내기 위해 나눗셈하다 종이에 얼룩 → 기약분수를 순환소수로 나타낼 때 순환마디",sumanpeu:"-"},
+    {num:"단답2",type:"서답형",score:5,unit:"식의 계산",diff:"중",qType:"단답형",desc:"<보기> 조건 (가)(나) 만족 -2X+Y/3, 5(-Y+Z)/6를 a와 b 사용한 식으로 나타낼 때 a,b계수 차례로 쓰기",sumanpeu:"-"},
+    {num:"단답3",type:"서답형",score:5,unit:"식의 계산",diff:"중상",qType:"단답형",desc:"두 수 x>3, y>3 만족. A=xy-9/(3-x)+(xy-9)/(3-y), B=1/(x-3)+5/(y-3) → A,B 대소 관계 부등호로 나타내기",sumanpeu:"-"},
+    {num:"단답4",type:"서답형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"단답형",desc:"분모에 2 또는 5 이외의 소인수가 있는 기약분수 a/b를 소수로 나타낼 때 → 이 무한소수가 순환소수인지 아닌지 판단하고 이유 서술",sumanpeu:"-"},
+    {num:"단답5",type:"서답형",score:5,unit:"식의 계산",diff:"중상",qType:"단답형",desc:"주머니 5장·6장 카드 각 1장 뽑을 때 이차식 x²-ax+b 완전제곱식 될 확률",sumanpeu:"-"},
+    {num:"단답6",type:"서답형",score:5,unit:"식의 계산",diff:"중상",qType:"단답형",desc:"직각삼각형 두 변 OAB와 OAC 붙여 만든 삼각형 ABC 한 변 BC에 수직인 직선 AB와 점 D에서 만나고 AD=a² → 원기둥 겉넓이 a,b 사용 식",sumanpeu:"부교재 유사"},
+  ],
+  unitStats:[
+    {name:"유리수와 순환소수",count:7,color:"#00838f"},
+    {name:"식의 계산",count:9,color:"#3949ab"},
+    {name:"일차부등식",count:5,color:"#0277bd"},
+  ],
+  diffStats:[
+    {label:"하",count:2,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:9,color:"#ff9800"},
+    {label:"중상",count:9,color:"#f44336"},
+    {label:"상",count:2,color:"#9c27b0"},
+  ],
+  comments:[
+    "선택형 18문항(66점)+단답형 6문항(34점) 구성. 4월 24일 시행. 과목코드 04.",
+    "유리수·순환소수, 식의 계산(지수법칙·다항식), 일차부등식 세 단원이 균형 있게 출제되었다.",
+    "중상 난이도 비율이 38%로 높으며, 단답형 6문항이 모두 중~중상 수준으로 서술 능력이 중요하다.",
+    "수만프 중2 1회(순환소수 조건), 6회(지수법칙 응용) 유사 문항 2개 확인. 부교재 연계 2개.",
+    "단답형에서 무한소수 판단·이유 서술, 대소 관계 부등호 나타내기 등 논술형 사고력 문항이 출제되었다.",
+  ],
+  connections:[
+    {examNum:"3번",desc:"14/(2×5×a) 순환소수 조건 자연수 개수",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"유한소수 vs 순환소수 판별"},
+    {examNum:"7번",desc:"(12/63)⁵=2^a/(3^b×7^c) 지수법칙 응용",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"지수법칙 응용 계산"},
+  ],
+};
+
+// ─── 중2 경원중학교 (pp.75~81) ───
+SCHOOL_DATA["중2_경원중학교"] = {
+  school:"경원중학교", grade:"중2", subject:"수학", examDate:"4월 24일", pagesInFile:"75~81",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 다항식) + 일차부등식",
+  totalQ:25, mcCount:23, saCount:2, essayCount:0,
+  mcPoints:90, saPoints:10, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"하",qType:"추론형",desc:"<보기> 중에서 순환소수로만 나타낼 수 있는 것의 개수",sumanpeu:"수만프 중2 1회"},
+    {num:"2",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"중하",qType:"계산형",desc:"231/(2²×5×a)를 순환소수로만 나타낼 수 있을 때 a값이 될 수 있는 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"중",qType:"개념확인형",desc:"<보기>에서 소수에 대한 설명으로 옳은 것을 있는 대로",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"순환소수를 순환마디에 점을 찍어 간단히 나타낸 것으로 옳은 것",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:3,unit:"식의 계산",diff:"중하",qType:"개념확인형",desc:"<보기> 중 부등식의 개수",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:3,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"서로소인 두 자연수 a,b, 1.419×a/b=0.3̄ → a-2b 값",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"순환소수 0.8̄3에 자연수 x 곱하여 어떤 자연수의 세제곱이 되도록 → 세 자리 자연수 중 가장 작은",sumanpeu:"수만프 중2 3회"},
+    {num:"8",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"어떤 기약분수를 순환소수로 나타냄, 잘못 1.92→3.03으로 나타낸 후 바른 기약분수",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"소수점 0초과 4/7 미만, 반갈아 순환소수 → x는 최대 얼마",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"원기둥 부피 비율 식의 계산",sumanpeu:"수만프 중2 6회"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"직사각형 9개 분할 H는 C의 몇 배",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직육면체 겉넓이와 삼각형 높이 식의 계산",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"4^n+4^(n+1)+2^(2n+1)=448에서 n 구하는 과정 a+b+c 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"지수 조건 추론 자릿수 n의 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"사다리꼴 ABCD 넓이 조건 BC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"도수분포 상대도수 계산",sumanpeu:"수만프 중2 6회"},
+    {num:"17",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직사각형 색칠 부분 넓이",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 자연수 x 개수",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"세 수 a,b,c를 수직선 위에 나타내면 다음과 같을 때 부등식 중 옳은 것",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"문장을 부등식으로 나타낸 것으로 옳은 것",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:5,unit:"유리수와 순환소수",diff:"중상",qType:"복합형",desc:"4/7=0.571428, 5/13=0.384615일 때 1/175을 소수로 나타낸 것의 소수점 아래 특정 자리 숫자 → 8x+7y 값",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:5,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"<보기>의 조건을 모두 충족하는 양수 x의 개수",sumanpeu:"-"},
+    {num:"23",type:"선택형",score:5,unit:"식의 계산",diff:"상",qType:"복합형",desc:"부피가 18πx⁴y-4πx³y⁶인 원기둥 모양 그릇에 반지름 1/2xy²인 구 12개 넣으면 처음 물의 높이",sumanpeu:"부교재 유사"},
+    {num:"서답1",type:"서답형",score:5,unit:"식의 계산",diff:"중",qType:"서술형",desc:"자연수 m,n이 조건 (가)(나) 각각 만족 → m+n 값 구하기",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:5,unit:"유리수와 순환소수",diff:"중상",qType:"서술형",desc:"분수 ab/308이 유한소수 나타낼 수 있고 역수를 기약분수로 나타낸 4/b가 순환소수. b는,a의 모든 소인수보다 작을 때 ab의 값 구하기",sumanpeu:"-"},
+  ],
+  unitStats:[
+    {name:"유리수와 순환소수",count:9,color:"#00838f"},
+    {name:"식의 계산",count:11,color:"#3949ab"},
+    {name:"일차부등식",count:5,color:"#0277bd"},
+  ],
+  diffStats:[
+    {label:"하",count:1,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:9,color:"#ff9800"},
+    {label:"중상",count:11,color:"#f44336"},
+    {label:"상",count:2,color:"#9c27b0"},
+  ],
+  comments:[
+    "선택형 23문항(90점)+서답형 2문항(10점) 구성, 4월 24일 시행. 과목코드 04.",
+    "유리수·순환소수, 식의 계산, 일차부등식 세 단원이 고르게 출제되었다.",
+    "중상 난이도가 44%로 매우 높으며, 전체적으로 상위권 변별력에 초점을 맞춘 시험이다.",
+    "수만프 중2 1회·3회·6회 유사 문항 4개와 부교재 연계 2개가 확인된다.",
+    "서답형 2문항도 중~중상 수준으로 풀이 과정 서술이 요구된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"순환소수로만 나타낼 수 있는 것의 개수",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"유한소수·순환소수 판별"},
+    {examNum:"7번",desc:"0.8̄3×자연수 세제곱 조건",sumanpeu:"수만프 중2 3회 유사",sumanpeuDesc:"순환소수 자연수 조건"},
+    {examNum:"10번",desc:"원기둥 부피 비율 계산",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"원기둥 부피 식 계산"},
+    {examNum:"16번",desc:"도수분포 상대도수 계산",sumanpeu:"수만프 중2 6회 유사",sumanpeuDesc:"통계 식 계산"},
+  ],
+};
+
+// ─── 중2 서운중학교 (pp.88~93) ───
+SCHOOL_DATA["중2_서운중학교"] = {
+  school:"서운중학교", grade:"중2", subject:"수학", examDate:"4월 28일", pagesInFile:"88~93",
+  scope:"유리수와 순환소수 + 식의 계산(지수법칙, 단항식·다항식) + 일차부등식",
+  totalQ:25, mcCount:25, saCount:0, essayCount:0,
+  mcPoints:100, saPoints:0, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"유리수와 순환소수",diff:"하",qType:"계산형",desc:"유한소수로 나타낼 수 있는 분수",sumanpeu:"수만프 중2 1회"},
+    {num:"2",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중하",qType:"계산형",desc:"순환소수를 분수로 나타낸 것으로 옳은 것",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"개념확인형",desc:"순환소수 2.072072072…에 대한 설명으로 옳은 것",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"추론형",desc:"<보기>에서 가장 큰 소수와 가장 작은 소수의 차",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중",qType:"계산형",desc:"1보다 작은 분수 a/132를 소수로 나타내면 유한소수, 기약분수로 나타내면 3/b → a-b 값",sumanpeu:"-"},
+    {num:"6",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"한 자리 자연수 a,b에 대해 a의 역수가 유한소수, 1보다 작은 분수 a/b가 기약분수로 나타내면 분자가 1이고 순환소수로만 나타낼 수 있는 (a,b) 개수",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"응용형",desc:"한 팀당 33경기 해야 하는 야구 대회에서 우리 팀 3경기 모두 이기면 승률이 0.72̄가 된다. 현재 승률",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4,unit:"유리수와 순환소수",diff:"중상",qType:"추론형",desc:"순환소수 0/13417의 소수점 아래 첫 번째 자리 숫자부터 n번째 자리의 숫자까지 합이 368일 때 n의 값",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:3,unit:"식의 계산",diff:"중하",qType:"계산형",desc:"5x²-2(6x²+9x+c)-(3x²+7x+2)=ax²+bx, ac+b의 값",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:3,unit:"식의 계산",diff:"중",qType:"계산형",desc:"24x²y³÷3x²y·(x²y²)^d=x^50y^20z^30 만족 자연수 d, 두 번째 작은 수 D → a+b+c 값",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"11×2^a을 10으로 나눌 수 없을 때, 최대 a→ a-26b 값",sumanpeu:"-"},
+    {num:"12",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"응용형",desc:"직육면체의 겉넓이와 삼각형의 넓이가 서로 같을 때 삼각형의 높이 h를 a,b로 표현",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"4^n+4^(n+1)+2^(2n+1)=448에서 n 구하는 과정 a+b+c 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"추론형",desc:"8^4+8^4+8^4+8^4/5^2+5^2+5^2+5^2 × 5^11+5^11+5^11+5^11/8^2+8^2+8^2+8^2 이 n자리 자연수일 때 n 값",sumanpeu:"-"},
+    {num:"15",type:"선택형",score:4,unit:"식의 계산",diff:"중상",qType:"응용형",desc:"사다리꼴 ABCD 점 E는 변 BC 위에 있고 △ABE와 □ABCD 넓이 같을 때 EC 길이",sumanpeu:"부교재 유사"},
+    {num:"16",type:"선택형",score:4,unit:"식의 계산",diff:"중",qType:"계산형",desc:"직사각형 색칠 부분 넓이 계산",sumanpeu:"-"},
+    {num:"17",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 2×(3x-5)≤1/3(x+10) 자연수의 개수",sumanpeu:"-"},
+    {num:"18",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 x에 대한 부등식 0.5(3x-5)≤1/3(x+10) 자연수 개수",sumanpeu:"-"},
+    {num:"19",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"추론형",desc:"세 수 a,b,c를 수직선 위에 나타낼 때 다음과 같을 때 부등식 중 옳은 것",sumanpeu:"-"},
+    {num:"20",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"추론형",desc:"문장을 부등식으로 나타낸 것으로 옳은 것",sumanpeu:"-"},
+    {num:"21",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"계산형",desc:"일차부등식 0.5(3x-5)≤1/3(x+10)을 만족하는 자연수의 개수",sumanpeu:"-"},
+    {num:"22",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"추론형",desc:"x에 대한 일차부등식 -2(x-1)>2a+3(x-5)의 해 중 자연수가 없을 때 a의 최솟값",sumanpeu:"-"},
+    {num:"23",type:"선택형",score:4,unit:"일차부등식",diff:"중",qType:"응용형",desc:"이웃 동네 빵 맞집에서 버터떡 최소 몇 개 이상 구매해야 배달앱 이용이 유리한가",sumanpeu:"-"},
+    {num:"24",type:"선택형",score:4,unit:"일차부등식",diff:"중상",qType:"복합형",desc:"x에 대한 두 일차부등식 1-x<3(x+1), 1/2(x+1)□a(x-2)+2의 해가 서로 같다고 할 때 □에 들어갈 부등호와 a의 값 옳은 것",sumanpeu:"-"},
+    {num:"25",type:"선택형",score:5,unit:"일차부등식",diff:"상",qType:"복합형",desc:"A→B→C 이동 산책로, 거리·속도 조건 B와 C 사이 최대 거리",sumanpeu:"-"},
+  ],
+  unitStats:[
+    {name:"유리수와 순환소수",count:8,color:"#00838f"},
+    {name:"식의 계산",count:9,color:"#3949ab"},
+    {name:"일차부등식",count:8,color:"#0277bd"},
+  ],
+  diffStats:[
+    {label:"하",count:1,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:14,color:"#ff9800"},
+    {label:"중상",count:7,color:"#f44336"},
+    {label:"상",count:1,color:"#9c27b0"},
+  ],
+  comments:[
+    "전체 25문항 선택형, 3~5점 혼합 배점. 4월 28일 시행. 과목코드 04.",
+    "유리수·순환소수, 식의 계산, 일차부등식 세 단원이 거의 균등하게 출제되었다.",
+    "중 난이도가 56%로 주축이며, 전체적으로 안정적인 난이도 구성이다.",
+    "일차부등식 활용(배달앱, 이동 거리) 문항과 지수법칙 응용 문항이 특징적으로 출제되었다.",
+    "수만프 중2 1회 유사 1문항, 부교재 연계 1문항이 확인된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"유한소수로 나타낼 수 있는 분수",sumanpeu:"수만프 중2 1회 유사",sumanpeuDesc:"유한소수 판별 기본"},
+  ],
+};
+
+// ─── 고1 한대고등학교 (pp.102~105) ───
+SCHOOL_DATA["고1_한대고등학교"] = {
+  school:"한대고등학교", grade:"고1", subject:"공통수학1", examDate:"4월 29일", pagesInFile:"102~105",
+  scope:"다항식(다항식 연산, 항등식과 나머지정리, 인수분해) + 방정식과 부등식(이차방정식, 이차방정식과 이차함수)",
+  totalQ:18, mcCount:14, saCount:4, essayCount:0,
+  mcPoints:60, saPoints:40, essayPoints:0, totalPoints:100,
+  questions:[
+    {num:"1",type:"선택형",score:3,unit:"다항식",diff:"중하",qType:"계산형",desc:"두 다항식 A=x²+xy+y², B=x²-xy+2y²에 대해 A+B 계산한 식",sumanpeu:"수만프 고1 1회"},
+    {num:"2",type:"선택형",score:3,unit:"다항식",diff:"하",qType:"계산형",desc:"2!×3!의 값",sumanpeu:"-"},
+    {num:"3",type:"선택형",score:3.2,unit:"다항식",diff:"중",qType:"추론형",desc:"5≤ay≤6을 만족시키는 순서쌍 (x,y)의 개수",sumanpeu:"-"},
+    {num:"4",type:"선택형",score:4,unit:"다항식",diff:"중하",qType:"계산형",desc:"두 다항식 A=x²+2xy-a, B=-x²+2x+2y²+1에 대해 다항식 (3A+B)-(4-2B)의 x²의 계수",sumanpeu:"-"},
+    {num:"5",type:"선택형",score:4.1,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 P(x)=x³+ax²+2x-8을 x-2로 나누어 떨어질 때, 다항식 P(x)를 x+1로 나누는 나머지",sumanpeu:"수만프 고1 2회"},
+    {num:"6",type:"선택형",score:4.2,unit:"다항식",diff:"중",qType:"계산형",desc:"다항식 (x+a)(x²+2x-3)의 전개식에서 x²의 계수와 상수항이 서로 같을 때 상수 a 값",sumanpeu:"-"},
+    {num:"7",type:"선택형",score:4.3,unit:"방정식과 부등식",diff:"중상",qType:"추론형",desc:"n≥2인 자연수 n에 대해 x^n+(n-1)C(n-2)=80에서 가장 작은 n의 값",sumanpeu:"-"},
+    {num:"8",type:"선택형",score:4.4,unit:"다항식",diff:"중상",qType:"복합형",desc:"모든 실수 x에 대해 등식 (a-2026)(x-2025)(x-2027)=a(x-2026)(x-2027)+b(x-2025)(x-2026)+c(x-2025)(x-2027), a+2b+3c 값",sumanpeu:"-"},
+    {num:"9",type:"선택형",score:4.5,unit:"다항식",diff:"중상",qType:"응용형",desc:"1학년 10명, 2학년 7명, 3학년 4명 중 3학년 한 명에서 2명 이상이 선발되는 것이 포함되도록 9명 선발 순서쌍 (a,b,c)의 수",sumanpeu:"-"},
+    {num:"10",type:"선택형",score:4.6,unit:"다항식",diff:"중상",qType:"복합형",desc:"다항식 (x+a)(a²+2ax-3)으로 인수분해할 때, 두 양수 a,b의 곱 삼각형 ABC이등변삼각형 되도록 하는 상수 S의 값",sumanpeu:"-"},
+    {num:"11",type:"선택형",score:5.2,unit:"다항식",diff:"상",qType:"복합형",desc:"삼차다항식 P(x)의 최고차항의 계수가 1이고 조건 만족 → P(x)를 x+1로 나누었을 때 나머지",sumanpeu:"수만프 고1 2회"},
+    {num:"12",type:"선택형",score:5.3,unit:"다항식",diff:"상",qType:"복합형",desc:"두 삼차다항식 P(x), Q(x)가 조건 만족 → P(2)의 값",sumanpeu:"-"},
+    {num:"13",type:"선택형",score:5.4,unit:"방정식과 부등식",diff:"상",qType:"복합형",desc:"최고차항의 계수가 1인 사차방정식 f(x)=0 두 근 a와 이차방정식 f(x)=0 두 근 조건 → P(2)·Q(-1) 값",sumanpeu:"-"},
+    {num:"14",type:"선택형",score:5.5,unit:"다항식",diff:"상",qType:"복합형",desc:"다항식 (x-2026)^4+(x-2025)^4·(x-2026)·(x-2027)·(x-2023)+(x-2025)·(x-2027)^4 상수 a,b,c 조건 → a+2b+3c 값",sumanpeu:"-"},
+    {num:"서답1",type:"서답형",score:3,unit:"다항식",diff:"중",qType:"서술형",desc:"a+b=3, ab=2일 때 a³+b³의 값 구하기",sumanpeu:"-"},
+    {num:"서답2",type:"서답형",score:5,unit:"다항식",diff:"중상",qType:"서술형",desc:"서답형2 — f(x)를 q(x)=x⁴-3x²이로 나누었을 때 f(x)+Q(x). f(-1)=1이고 f(-2)>g(-1)일 때 다항식 f(x)·g(x)를 각각 구하기",sumanpeu:"-"},
+    {num:"서답3",type:"서답형",score:12,unit:"다항식",diff:"상",qType:"서술형",desc:"(1) 다항식 f(x)를 x-1로 나누면 몫이 x²-5x+2이고, 1-f(x)는 x²-4로 나누어 떨어짐 → f(x)+f(-1) 구하기 (2) 다항식 (f(x))²-(g(x))²를 g(x)로 나눈 나머지 구하기 (3) 삼각형 ABC에 대해 두 변의 길이가 모두 정수인 순서쌍 (a,b) 개수",sumanpeu:"-"},
+    {num:"서답4",type:"서답형",score:20,unit:"다항식",diff:"상",qType:"서술형",desc:"서답형4 — (1) P(x)와 Q(x)를 f(x)와 g(x)로 각각 나눌 때 조건 → Q(x) 다항식 차수 구하기 (2)(1)이용하여 √5((1+√3)/2)⁹+g((1+√3)/2) 값 구하기 (3) 이차방정식 x²-4x-c=0 두 실근 α,β, 16x²+(70-16b)x+a=0 두 근 α/β², β/α² 조건 → 과정 및 답 쓰기",sumanpeu:"-"},
+  ],
+  unitStats:[
+    {name:"다항식",count:13,color:"#3949ab"},
+    {name:"방정식과 부등식",count:3,color:"#c62828"},
+    {name:"복합",count:2,color:"#6a1b9a"},
+  ],
+  diffStats:[
+    {label:"하",count:1,color:"#4caf50"},
+    {label:"중하",count:2,color:"#8bc34a"},
+    {label:"중",count:4,color:"#ff9800"},
+    {label:"중상",count:5,color:"#f44336"},
+    {label:"상",count:6,color:"#9c27b0"},
+  ],
+  comments:[
+    "선택형 14문항(60점)+서답형 4문항(40점) 구성. 4월 29일 시행. 과목코드 28.",
+    "서답형이 전체 배점의 40%를 차지하며, 서답형 3번(12점)·4번(20점)으로 배점이 매우 높다.",
+    "상·중상 난이도가 61%로 상당히 어려운 시험. 서답형 3·4번은 복합 고난도 서술형이다.",
+    "다항식 단원이 압도적(13문항)이며 나머지정리·인수분해·항등식이 핵심 유형이다.",
+    "수만프 고1 1회(다항식 연산), 2회(나머지정리) 유사 문항이 2개 확인된다.",
+  ],
+  connections:[
+    {examNum:"1번",desc:"두 다항식 A+B 계산",sumanpeu:"수만프 고1 1회 유사",sumanpeuDesc:"다항식 연산 계산"},
+    {examNum:"5번",desc:"P(x) x-2로 나누어 떨어질 때 x+1로 나눈 나머지",sumanpeu:"수만프 고1 2회 유사",sumanpeuDesc:"나머지정리 응용"},
+    {examNum:"11번",desc:"삼차다항식 최고차항 계수 1, 조건 만족 나머지",sumanpeu:"수만프 고1 2회 유사",sumanpeuDesc:"나머지정리 복합"},
+  ],
+};
+
+
+
+/* ─── STATE ─── */
+let currentGrade = '중3';
+let currentKey   = null;
+let currentFeature = 'overview';
+let compareKeys  = [];
+let activeUnit   = null;
+let activeDiff   = '상';
+
+/* ─── SCHOOL LIST & RANKS ─── */
+const GRADE_SCHOOLS = {
+  '중3':['원촌중학교','서초중학교','서일중학교','상현중학교','오산중학교','경원중학교',
+          '대원국제중학교','동방중학교','이수중학교','세화여자중학교','신반포중학교'],
+  '중2':['신반포중학교','원촌중학교','세화여자중학교','경원중학교','서일중학교','서운중학교'],
+  '고1':['반포고등학교','한대고등학교','세화여자고등학교(공통수학2)',
+          '세화여자고등학교(공통수학1)','상문고등학교','서울고등학교','흑석고등학교',
+          '세화고등학교','동덕여자고등학교','용산고등학교']
+};
+
+const DIFF_RANK = {
+  '중3_원촌중학교':{overall:'중',score:3},
+  '중3_서초중학교':{overall:'중',score:3},
+  '중3_서일중학교':{overall:'최상',score:6},
+  '중3_상현중학교':{overall:'중',score:3},
+  '중3_오산중학교':{overall:'중상',score:4},
+  '중3_경원중학교':{overall:'중',score:3},
+  '중3_대원국제중학교':{overall:'중상',score:4},
+  '중3_동방중학교':{overall:'중',score:3},
+  '중3_이수중학교':{overall:'중',score:3},
+  '중3_세화여자중학교':{overall:'중상',score:4},
+  '중3_신반포중학교':{overall:'중상',score:4},
+  '중2_신반포중학교':{overall:'중상',score:4},
+  '중2_원촌중학교':{overall:'중',score:3},
+  '중2_세화여자중학교':{overall:'중상',score:4},
+  '중2_경원중학교':{overall:'중상',score:4},
+  '중2_서일중학교':{overall:'중',score:3},
+  '중2_서운중학교':{overall:'중',score:3},
+  '고1_반포고등학교':{overall:'상',score:5},
+  '고1_한대고등학교':{overall:'상',score:5},
+  '고1_세화여자고등학교(공통수학2)':{overall:'중상',score:4},
+  '고1_세화여자고등학교(공통수학1)':{overall:'상',score:5},
+  '고1_상문고등학교':{overall:'상',score:5},
+  '고1_서울고등학교':{overall:'상',score:5},
+  '고1_흑석고등학교':{overall:'최상',score:6},
+  '고1_세화고등학교':{overall:'상',score:5},
+  '고1_동덕여자고등학교':{overall:'상',score:5},
+  '고1_용산고등학교':{overall:'최상',score:6},
+};
+
+const DIFF_COLOR = {
+  '최상':'lvl-최상','상':'lvl-상','중상':'lvl-중상','중':'lvl-중','중하':'lvl-중하'
+};
+
+/* ─── GRADE / FEATURE ─── */
+function setGrade(g) {
+  currentGrade  = g;
+  currentKey    = null;
+  compareKeys   = [];
+  activeUnit    = null;
+  currentFeature = 'overview';
+  ['중3','중2','고1'].forEach(x => {
+    document.getElementById('tab-'+x).classList.toggle('active', x===g);
+  });
+  ['overview','compare','sumanpeu','unit','diff'].forEach(x => {
+    const el = document.getElementById('ftab-'+x);
+    if(el) el.classList.toggle('active', x==='overview');
+  });
+  renderSidebar();
+  renderWelcome();
+  if(isMobile()) openMobileSidebar();
+}
+
+function setFeature(f) {
+  currentFeature = f;
+  ['overview','compare','sumanpeu','unit','diff'].forEach(x => {
+    const el = document.getElementById('ftab-'+x);
+    if(el) el.classList.toggle('active', x===f);
+  });
+  if(f==='overview')   renderWelcome();
+  else if(f==='compare')   renderCompareMode();
+  else if(f==='sumanpeu')  renderSumanpeuMatrix();
+  else if(f==='unit')      renderUnitFilter();
+  else if(f==='diff')      renderDiffFilter();
+}
+
+/* ─── SIDEBAR ─── */
+function renderSidebar() {
+  const schools = GRADE_SCHOOLS[currentGrade];
+  const sorted  = [...schools].sort((a,b) =>
+    (DIFF_RANK[currentGrade+'_'+b]?.score||3) - (DIFF_RANK[currentGrade+'_'+a]?.score||3));
+  let html = '<div class="sidebar-section">';
+  sorted.forEach((school,i) => {
+    const key = currentGrade+'_'+school;
+    const d   = SCHOOL_DATA[key];
+    const dr  = DIFF_RANK[key]||{overall:'중'};
+    html += `<div class="school-item${currentKey===key?' active':''}" onclick="selectSchool('${key.replace(/'/g,"\\'")}')">
+      <div class="si-rank">${i+1}</div>
+      <div style="flex:1;min-width:0">
+        <div class="si-name">${school}</div>
+        <div class="si-sub">${d?d.subject+' · '+d.examDate:''}</div>
+      </div>
+      <div class="si-diff db ${DIFF_COLOR[dr.overall]||''}">${dr.overall}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('school-list').innerHTML = html;
+  document.getElementById('sidebar-grade-label').textContent = currentGrade+' · 난이도순';
+  document.getElementById('sidebar-count').textContent = schools.length+'개 학교';
+  const el = document.getElementById('mobile-sidebar-title');
+  if(el) el.textContent = currentGrade+' 학교 목록';
+}
+
+/* ─── SIDEBAR SEARCH ─── */
+function onSidebarSearch(q) {
+  q = q.trim().toLowerCase();
+  let vis = 0;
+  document.querySelectorAll('.school-item').forEach(el => {
+    const name = el.querySelector('.si-name').textContent.toLowerCase();
+    const show = !q || name.includes(q);
+    el.style.display = show ? '' : 'none';
+    if(show) vis++;
+  });
+  const old = document.getElementById('sidebar-no-result');
+  if(old) old.remove();
+  if(vis===0) {
+    const div = document.createElement('div');
+    div.id = 'sidebar-no-result'; div.className = 'no-result';
+    div.textContent = '검색 결과가 없습니다';
+    document.getElementById('school-list').appendChild(div);
+  }
+}
+
+/* ─── SELECT SCHOOL ─── */
+function selectSchool(key) {
+  currentKey = key;
+  editModeActive = false;
+  renderSidebar();
+  const d = SCHOOL_DATA[key];
+  if(!d) {
+    document.getElementById('detail').innerHTML =
+      '<div style="padding:40px;text-align:center;color:var(--text3)">데이터 준비 중입니다.</div>';
+    return;
+  }
+  renderDetail(d);
+  document.querySelector('.detail').scrollTo(0,0);
+  if(isMobile()) { closeMobileSidebar(); setTimeout(()=>window.scrollTo(0,0),50); }
+}
+
+/* ─── WELCOME / MAIN SEARCH ─── */
+let mainSearchQuery = '';
+
+function renderWelcome() {
+  const schools = GRADE_SCHOOLS[currentGrade];
+  const sorted  = [...schools].sort((a,b) =>
+    (DIFF_RANK[currentGrade+'_'+b]?.score||3) - (DIFF_RANK[currentGrade+'_'+a]?.score||3));
+  let rows = '';
+  sorted.forEach((school,i) => {
+    const key = currentGrade+'_'+school;
+    const d   = SCHOOL_DATA[key];
+    const dr  = DIFF_RANK[key]||{overall:'중'};
+    if(!d) return;
+    const totalQ = d.questions.length;
+    const hi     = d.diffStats.filter(x=>x.label==='상'||x.label==='중상').reduce((s,x)=>s+x.count,0);
+    const hiPct  = Math.round(hi/totalQ*100);
+    const spQ    = d.questions.filter(q=>q.sumanpeu&&q.sumanpeu!=='-').length;
+    rows += `<tr style="cursor:pointer" onclick="selectSchool('${key.replace(/'/g,"\\'")}')">
+      <td style="font-weight:700;color:var(--text3);width:32px">${i+1}</td>
+      <td style="font-weight:700">${school}</td>
+      <td><span class="db ${DIFF_COLOR[dr.overall]||''}">${dr.overall}</span></td>
+      <td style="font-size:12px;color:var(--text3)">${d.examDate}</td>
+      <td style="font-size:12px">${d.scope.length>32?d.scope.substring(0,32)+'…':d.scope}</td>
+      <td style="text-align:center;font-weight:600">${totalQ}</td>
+      <td style="text-align:center">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="flex:1;background:#eee;border-radius:3px;height:8px;overflow:hidden">
+            <div style="width:${hiPct}%;background:${hiPct>50?'#c62828':hiPct>30?'#e65100':'#2e7d32'};height:100%;border-radius:3px"></div>
+          </div>
+          <span style="font-size:11px;color:var(--text3);min-width:28px">${hiPct}%</span>
+        </div>
+      </td>
+      <td style="text-align:center;font-weight:600;color:${spQ>4?'#856404':'var(--text3)'}">${spQ}</td>
+    </tr>`;
+  });
+  const TH = s => `<th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border);color:var(--text3);font-size:11px;font-weight:700;text-transform:uppercase">${s}</th>`;
+  document.getElementById('detail').innerHTML = `
+    <div>
+      <div class="main-search-wrap">
+        <span class="main-search-icon">🔍</span>
+        <input class="main-search-input" id="mainSearch" type="text" placeholder="전체 학교 검색 (학교명·과목·범위…)" oninput="onMainSearch(this.value)">
+        <button class="main-search-clear" id="mainSearchClear" onclick="clearMainSearch()">✕</button>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px">
+        <div style="padding:16px 24px;border-bottom:1px solid var(--border);background:var(--navy);display:flex;align-items:center;gap:12px">
+          <div style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:#fff">${currentGrade} 학교 전체 비교</div>
+          <div style="margin-left:auto;font-size:12px;color:rgba(255,255,255,.5)">난이도 높은 순 · 클릭하면 상세 분석</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:#f8f7f4">
+              ${TH('#')}${TH('학교')}${TH('난이도')}${TH('시험일')}${TH('시험 범위')}${TH('문항수')}
+              <th style="padding:10px 12px;border-bottom:2px solid var(--border);color:var(--text3);font-size:11px;font-weight:700;min-width:130px">중상+상 비율</th>
+              ${TH('수만프')}
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;color:var(--text3)">
+        <div style="font-size:28px;margin-bottom:10px">👈</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text2);margin-bottom:4px">왼쪽에서 학교를 선택하세요</div>
+        <div style="font-size:13px">문항 분석, 난이도 분포, 수만프 연계를 상세히 확인할 수 있습니다.</div>
+      </div>
+    </div>`;
+}
+
+function onMainSearch(q) {
+  mainSearchQuery = q.trim().toLowerCase();
+  const btn = document.getElementById('mainSearchClear');
+  if(btn) btn.style.display = mainSearchQuery ? 'flex' : 'none';
+  if(!mainSearchQuery) { renderWelcome(); return; }
+  const keys = Object.keys(SCHOOL_DATA).filter(key => {
+    const d = SCHOOL_DATA[key];
+    return d.school.toLowerCase().includes(mainSearchQuery) ||
+           d.grade.toLowerCase().includes(mainSearchQuery) ||
+           d.subject.toLowerCase().includes(mainSearchQuery) ||
+           d.scope.toLowerCase().includes(mainSearchQuery);
+  });
+  renderSearchResults(q, keys);
+}
+
+function clearMainSearch() {
+  const inp = document.getElementById('mainSearch');
+  if(inp) inp.value = '';
+  mainSearchQuery = '';
+  const btn = document.getElementById('mainSearchClear');
+  if(btn) btn.style.display = 'none';
+  renderWelcome();
+}
+
+function renderSearchResults(q, keys) {
+  const ql = q.toLowerCase();
+  function hl(text) {
+    if(!ql) return text;
+    return text.replace(new RegExp('('+ql.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),
+      '<span class="highlight">$1</span>');
+  }
+  let rows = '';
+  keys.forEach((key,i) => {
+    const d  = SCHOOL_DATA[key];
+    const dr = DIFF_RANK[key]||{overall:'중'};
+    const totalQ = d.questions.length;
+    const hi = d.diffStats.filter(x=>x.label==='상'||x.label==='중상').reduce((s,x)=>s+x.count,0);
+    const hiPct = Math.round(hi/totalQ*100);
+    const spQ = d.questions.filter(q=>q.sumanpeu&&q.sumanpeu!=='-').length;
+    rows += `<tr style="cursor:pointer" onclick="selectSchool('${key.replace(/'/g,"\\'")}')">
+      <td style="font-weight:700;color:var(--text3)">${i+1}</td>
+      <td><span style="font-size:10px;background:#e3f2fd;color:#1565c0;border-radius:4px;padding:1px 6px;margin-right:4px">${d.grade}</span>${hl(d.school)}</td>
+      <td><span class="db ${DIFF_COLOR[dr.overall]||''}">${dr.overall}</span></td>
+      <td style="font-size:12px;color:var(--text3)">${d.examDate}</td>
+      <td style="font-size:12px">${hl(d.scope.length>32?d.scope.substring(0,32)+'…':d.scope)}</td>
+      <td style="text-align:center;font-weight:600">${totalQ}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="flex:1;background:#eee;border-radius:3px;height:8px;overflow:hidden">
+            <div style="width:${hiPct}%;background:${hiPct>50?'#c62828':hiPct>30?'#e65100':'#2e7d32'};height:100%;border-radius:3px"></div>
+          </div>
+          <span style="font-size:11px;color:var(--text3)">${hiPct}%</span>
+        </div>
+      </td>
+      <td style="text-align:center;font-weight:600;color:${spQ>4?'#856404':'var(--text3)'}">${spQ}</td>
+    </tr>`;
+  });
+  document.getElementById('detail').innerHTML = `
+    <div>
+      <div class="main-search-wrap">
+        <span class="main-search-icon">🔍</span>
+        <input class="main-search-input" id="mainSearch" type="text" value="${q.replace(/"/g,'&quot;')}" placeholder="전체 학교 검색…" oninput="onMainSearch(this.value)">
+        <button class="main-search-clear" id="mainSearchClear" onclick="clearMainSearch()" style="display:flex">✕</button>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+        <div style="padding:14px 24px;border-bottom:1px solid var(--border);background:var(--navy);display:flex;align-items:center;gap:10px">
+          <div style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:#fff">검색 결과</div>
+          <div style="background:#d4a017;color:#fff;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700">${keys.length}개</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <tbody>${rows||'<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text3)">검색 결과가 없습니다.</td></tr>'}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+  const inp = document.getElementById('mainSearch');
+  if(inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+/* ─── RENDER DETAIL ─── */
+function renderDetail(d) {
+  const key = d.grade+'_'+d.school + (d.subject.includes('공통수학2')?'(공통수학2)':d.subject.includes('공통수학1')?'(공통수학1)':'');
+  const dr   = DIFF_RANK[key]||{overall:'중'};
+  const spQ  = d.questions.filter(q=>q.sumanpeu&&q.sumanpeu!=='-').length;
+
+  let qRows = '';
+  d.questions.forEach((q,qi) => {
+    const sp  = q.sumanpeu && q.sumanpeu!=='-';
+    const ek  = key+'__'+qi;
+    const od  = diffOverrides[ek]||q.diff;
+    const ie  = !!diffOverrides[ek] && diffOverrides[ek]!==q.diff;
+    qRows += `<tr class="${sp?'sp-row':''}">
+      <td style="font-weight:700;text-align:center;width:36px">${q.num}</td>
+      <td><span class="type-b">${q.type}</span></td>
+      <td style="text-align:center;font-weight:600">${q.score}</td>
+      <td style="font-size:12px;max-width:130px">${q.unit}</td>
+      <td><button class="diff-edit-btn db diff-${od}${ie?' diff-edited':''}" data-ek="${ek}" data-cur="${od}" onclick="onDiffClick(this)">${od}${ie?' ✏️':''}</button></td>
+      <td style="font-size:11.5px;color:var(--text2)">${q.qType}</td>
+      <td style="font-size:12px;max-width:200px;line-height:1.4">${q.desc}</td>
+      <td>${sp?`<span class="sp-b">📗${q.sumanpeu}</span>`:'-'}</td>
+    </tr>`;
+  });
+
+  const mxD = Math.max(...d.diffStats.map(x=>x.count),1);
+  const mxU = Math.max(...d.unitStats.map(x=>x.count),1);
+  const diffBars = d.diffStats.map(ds =>
+    `<div class="bar-row"><div class="bar-lbl">${ds.label}</div>
+     <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ds.count/mxD*100)}%;background:${ds.color}">${ds.count||''}</div></div>
+     <div class="bar-cnt">${ds.count}문항</div></div>`).join('');
+  const unitBars = d.unitStats.map(us =>
+    `<div class="bar-row"><div class="unit-lbl">${us.name}</div>
+     <div class="bar-track"><div class="bar-fill" style="width:${Math.round(us.count/mxU*100)}%;background:${us.color}">${us.count||''}</div></div>
+     <div class="bar-cnt">${us.count}문항</div></div>`).join('');
+  const comments = (d.comments||[]).map(c=>`<li>${c}</li>`).join('');
+  const connHtml = d.connections&&d.connections.length
+    ? `<div class="conn-grid">${d.connections.map(c=>`<div class="conn-card">
+        <div class="conn-exam">📝 ${c.examNum}</div>
+        <div class="conn-desc">${c.desc}</div>
+        <div class="conn-ref"><span class="sp-tag">${c.sumanpeu}</span>${c.sumanpeuDesc}</div>
+      </div>`).join('')}</div>`
+    : '<p style="font-size:13px;color:var(--text3)">확인된 수만프 연계 문항이 없습니다.</p>';
+
+  document.getElementById('detail').innerHTML = `
+    <div class="school-card">
+      <div class="sc-header">
+        <div class="sc-grade-pill">📚 ${d.grade} &nbsp;·&nbsp; ${d.examDate}</div>
+        <div class="sc-name">${d.school}</div>
+        <div class="sc-subject">${d.subject}</div>
+        <div class="sc-stats">
+          <div class="sc-stat"><div class="sc-stat-num">${d.questions.length}</div><div class="sc-stat-lbl">총 문항</div></div>
+          <div class="sc-stat"><div class="sc-stat-num">${d.totalPoints}점</div><div class="sc-stat-lbl">총 배점</div></div>
+          <div class="sc-stat"><div class="sc-stat-num">${d.mcCount}</div><div class="sc-stat-lbl">선택형</div></div>
+          <div class="sc-stat"><div class="sc-stat-num">${d.saCount+d.essayCount}</div><div class="sc-stat-lbl">서답/서술</div></div>
+          <div class="sc-stat"><div class="sc-stat-num">${spQ}</div><div class="sc-stat-lbl">수만프 연계</div></div>
+          <div class="sc-stat"><div class="sc-stat-num"><span class="db ${DIFF_COLOR[dr.overall]||''}" style="font-size:15px">${dr.overall}</span></div><div class="sc-stat-lbl">전체 난이도</div></div>
+        </div>
+      </div>
+      <div class="sc-scope"><strong>시험 범위</strong> · ${d.scope}</div>
+    </div>
+
+    <div class="sec" id="q-table-sec" data-school-key="${key}">
+      <div class="sec-head">
+        <div class="sec-icon">📋</div><div class="sec-title">문항 분석표</div>
+        <button class="edit-toggle-btn" id="edit-toggle-btn" onclick="toggleEditMode()" style="margin-left:auto;font-size:11px;padding:5px 12px">✏️ 난이도 수정</button>
+      </div>
+      <div id="edit-mode-bar" style="display:none;align-items:center;gap:10px;padding:10px 20px;background:#fff8e1;border-bottom:1px solid #f0e090;font-size:12.5px">
+        <span>✏️ 난이도 뱃지를 클릭하면 수정할 수 있습니다.</span>
+        <span id="edit-count-badge" style="display:none;background:#fff3cd;color:#856404;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700"></span>
+        <button onclick="copyEdits()" style="margin-left:auto;background:#2a7a4e;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-family:inherit;font-size:12px;cursor:pointer">💾 수정 내역 복사</button>
+        <button onclick="resetAllEdits()" style="background:transparent;color:var(--text3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-family:inherit;font-size:11px;cursor:pointer">↩ 초기화</button>
+      </div>
+      <div class="sec-body"><div class="q-wrap"><table class="qt">
+        <thead><tr><th>번호</th><th>유형</th><th>배점</th><th>단원</th><th>난이도</th><th>문제유형</th><th>내용</th><th>수만프 연계</th></tr></thead>
+        <tbody>${qRows}</tbody>
+      </table></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-icon">📊</div><div class="sec-title">출제 분포 분석</div></div>
+      <div class="sec-body"><div class="charts-row">
+        <div class="chart-box"><div class="chart-title">난이도 분포</div>${diffBars}</div>
+        <div class="chart-box"><div class="chart-title">단원별 출제 현황</div>${unitBars}</div>
+      </div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-icon">📝</div><div class="sec-title">총평 및 시험 분석</div></div>
+      <div class="sec-body"><ul class="comment-list">${comments}</ul></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="sec-icon">📗</div><div class="sec-title">수만프 연계 문항</div></div>
+      <div class="sec-body">${connHtml}</div>
+    </div>`;
+}
+
+/* ─── COMPARE MODE ─── */
+function renderCompareMode() {
+  const keys   = GRADE_SCHOOLS[currentGrade].map(s=>currentGrade+'_'+s).filter(k=>SCHOOL_DATA[k]);
+  const sorted = [...keys].sort((a,b)=>(DIFF_RANK[b]?.score||3)-(DIFF_RANK[a]?.score||3));
+  let pickCards = '';
+  sorted.forEach((key,i) => {
+    const d   = SCHOOL_DATA[key];
+    const dr  = DIFF_RANK[key]||{overall:'중'};
+    const sel = compareKeys.includes(key);
+    pickCards += `<div class="school-item${sel?' active':''}" onclick="toggleCompare('${key.replace(/'/g,"\\'")}')">
+      <div class="si-rank" style="${sel?'background:var(--navy3);color:#fff':''}">${sel?compareKeys.indexOf(key)+1+'✓':''}</div>
+      <div style="flex:1;min-width:0"><div class="si-name">${d.school}</div><div class="si-sub">${d.subject}</div></div>
+      <div class="si-diff db ${DIFF_COLOR[dr.overall]||''}">${dr.overall}</div>
+    </div>`;
+  });
+  let comparePanel = '';
+  if(compareKeys.length===2) comparePanel = buildComparePanelHTML(compareKeys[0],compareKeys[1]);
+  else comparePanel = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:48px;text-align:center;color:var(--text3)">
+    <div style="font-size:36px;margin-bottom:16px">⚖️</div>
+    <div style="font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px">비교할 학교 ${compareKeys.length===1?'1개 더':'2개를'} 선택하세요</div>
+    <div style="font-size:13px">왼쪽 목록에서 학교를 클릭하면 나란히 비교합니다.</div>
+  </div>`;
+  document.getElementById('detail').innerHTML = `<div>
+    ${compareKeys.length?`<div class="compare-banner"><strong>선택:</strong> ${compareKeys.map(k=>SCHOOL_DATA[k].school).join(' vs ')}
+      <button class="cmp-clear" onclick="compareKeys=[];renderCompareMode()">초기화</button></div>`:''}
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:16px">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+        <div style="padding:12px 16px;background:var(--navy);color:#fff;font-size:13px;font-weight:600">${currentGrade} 학교 목록</div>
+        ${pickCards}
+      </div>
+      <div>${comparePanel}</div>
+    </div></div>`;
+}
+function toggleCompare(key) {
+  if(compareKeys.includes(key)) compareKeys = compareKeys.filter(k=>k!==key);
+  else { if(compareKeys.length>=2) compareKeys.shift(); compareKeys.push(key); }
+  renderCompareMode();
+}
+function buildComparePanelHTML(kA,kB) {
+  const dA=SCHOOL_DATA[kA],dB=SCHOOL_DATA[kB];
+  const drA=DIFF_RANK[kA]||{overall:'중'},drB=DIFF_RANK[kB]||{overall:'중'};
+  const spA=dA.questions.filter(q=>q.sumanpeu&&q.sumanpeu!=='-').length;
+  const spB=dB.questions.filter(q=>q.sumanpeu&&q.sumanpeu!=='-').length;
+  const hiA=dA.diffStats.filter(x=>x.label==='상'||x.label==='중상').reduce((s,x)=>s+x.count,0);
+  const hiB=dB.diffStats.filter(x=>x.label==='상'||x.label==='중상').reduce((s,x)=>s+x.count,0);
+  const hiPA=Math.round(hiA/dA.questions.length*100),hiPB=Math.round(hiB/dB.questions.length*100);
+  const allL=['하','중하','중','중상','상'],diffC=['#4caf50','#8bc34a','#ff9800','#f44336','#9c27b0'];
+  const mxB=Math.max(...dA.diffStats.map(x=>x.count),...dB.diffStats.map(x=>x.count),1);
+  function barFor(d,label,color){const item=d.diffStats.find(x=>x.label===label)||{count:0};const w=Math.round(item.count/mxB*100);
+    return `<div class="bar-row"><div class="bar-lbl" style="min-width:36px;font-size:11px">${label}</div><div class="bar-track" style="height:16px"><div class="bar-fill" style="width:${w}%;background:${color};font-size:10px">${item.count||''}</div></div><div class="bar-cnt" style="font-size:10px">${item.count}</div></div>`;}
+  function col(a,b,hi){if(a===b)return['',''];return hi?(a>b?['cmp-win','cmp-lose']:['cmp-lose','cmp-win']):(a<b?['cmp-win','cmp-lose']:['cmp-lose','cmp-win']);}
+  const [cHi1,cHi2]=col(hiPA,hiPB,false),[cSp1,cSp2]=col(spA,spB,true);
+  const unitsA=new Set(dA.unitStats.map(u=>u.name)),unitsB=new Set(dB.unitStats.map(u=>u.name));
+  const common=[...unitsA].filter(u=>unitsB.has(u)),onlyA=[...unitsA].filter(u=>!unitsB.has(u)),onlyB=[...unitsB].filter(u=>!unitsA.has(u));
+  return `<div>
+    <div class="compare-grid">
+      <div class="cmp-col">
+        <div class="cmp-header"><div class="cmp-school-name">${dA.school}</div><div class="cmp-school-sub">${dA.subject} · ${dA.examDate}</div></div>
+        <div class="cmp-body">
+          <div class="cmp-row"><span class="cmp-key">전체 난이도</span><span class="db ${DIFF_COLOR[drA.overall]||''}">${drA.overall}</span></div>
+          <div class="cmp-row"><span class="cmp-key">중상+상 비율</span><span class="cmp-val ${cHi1}">${hiPA}%</span></div>
+          <div class="cmp-row"><span class="cmp-key">수만프 연계</span><span class="cmp-val ${cSp1}">${spA}문항</span></div>
+          <div class="cmp-row"><span class="cmp-key">총 문항</span><span class="cmp-val">${dA.questions.length}</span></div>
+          <div class="cmp-row"><span class="cmp-key">서답/서술</span><span class="cmp-val">${dA.saCount+dA.essayCount}문항</span></div>
+        </div>
+        <div class="cmp-bar-section"><div class="cmp-bar-title">난이도 분포</div>${allL.map((l,i)=>barFor(dA,l,diffC[i])).join('')}</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-header"><div class="cmp-school-name">${dB.school}</div><div class="cmp-school-sub">${dB.subject} · ${dB.examDate}</div></div>
+        <div class="cmp-body">
+          <div class="cmp-row"><span class="cmp-key">전체 난이도</span><span class="db ${DIFF_COLOR[drB.overall]||''}">${drB.overall}</span></div>
+          <div class="cmp-row"><span class="cmp-key">중상+상 비율</span><span class="cmp-val ${cHi2}">${hiPB}%</span></div>
+          <div class="cmp-row"><span class="cmp-key">수만프 연계</span><span class="cmp-val ${cSp2}">${spB}문항</span></div>
+          <div class="cmp-row"><span class="cmp-key">총 문항</span><span class="cmp-val">${dB.questions.length}</span></div>
+          <div class="cmp-row"><span class="cmp-key">서답/서술</span><span class="cmp-val">${dB.saCount+dB.essayCount}문항</span></div>
+        </div>
+        <div class="cmp-bar-section"><div class="cmp-bar-title">난이도 분포</div>${allL.map((l,i)=>barFor(dB,l,diffC[i])).join('')}</div>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:12px">
+      <div class="sec-head"><div class="sec-icon">📚</div><div class="sec-title">단원 비교</div></div>
+      <div class="sec-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-size:12.5px">
+        <div><div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:8px">공통 단원</div>${common.map(u=>`<div style="padding:4px 0;color:var(--text2)">• ${u}</div>`).join('')||'<div style="color:var(--text3)">없음</div>'}</div>
+        <div><div style="font-size:11px;font-weight:700;color:#1565c0;text-transform:uppercase;margin-bottom:8px">${dA.school}만</div>${onlyA.map(u=>`<div style="padding:4px 0;color:var(--text2)">• ${u}</div>`).join('')||'<div style="color:var(--text3)">없음</div>'}</div>
+        <div><div style="font-size:11px;font-weight:700;color:#c62828;text-transform:uppercase;margin-bottom:8px">${dB.school}만</div>${onlyB.map(u=>`<div style="padding:4px 0;color:var(--text2)">• ${u}</div>`).join('')||'<div style="color:var(--text3)">없음</div>'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── 수만프 매트릭스 ─── */
+function renderSumanpeuMatrix() {
+  const keys=GRADE_SCHOOLS[currentGrade].map(s=>currentGrade+'_'+s).filter(k=>SCHOOL_DATA[k]);
+  const sorted=[...keys].sort((a,b)=>(DIFF_RANK[b]?.score||3)-(DIFF_RANK[a]?.score||3));
+  const spSet=new Set();
+  sorted.forEach(key=>SCHOOL_DATA[key].questions.forEach(q=>{
+    if(q.sumanpeu&&q.sumanpeu!=='-'){const m=q.sumanpeu.match(/수만프\s+(.+?)(\s+유사)?$/);if(m)spSet.add(m[1].replace(' 유사','').trim());}
+  }));
+  const spCols=[...spSet].sort((a,b)=>{
+    const go=['중2','중3','고1'];const ga=go.findIndex(g=>a.includes(g)),gb=go.findIndex(g=>b.includes(g));
+    if(ga!==gb)return ga-gb;return parseInt(a.match(/(\d+)회/)?.[1]||0)-parseInt(b.match(/(\d+)회/)?.[1]||0);
+  });
+  const matrix={};
+  sorted.forEach(key=>{matrix[key]={};SCHOOL_DATA[key].questions.forEach(q=>{
+    if(q.sumanpeu&&q.sumanpeu!=='-'){const m=q.sumanpeu.match(/수만프\s+(.+?)(\s+유사)?$/);if(m){const sp=m[1].replace(' 유사','').trim();matrix[key][sp]=(matrix[key][sp]||0)+1;}}
+  });});
+  const colTotals={};spCols.forEach(sp=>{colTotals[sp]=sorted.reduce((s,k)=>s+(matrix[k][sp]||0),0);});
+  const topSp=[...spCols].sort((a,b)=>(colTotals[b]||0)-(colTotals[a]||0)).slice(0,3);
+  const rows=sorted.map(key=>{
+    const d=SCHOOL_DATA[key];const rowT=spCols.reduce((s,sp)=>s+(matrix[key][sp]||0),0);
+    return `<tr><td style="font-weight:600;white-space:nowrap">${d.school}</td><td style="text-align:center"><span class="sp-total-badge">${rowT}</span></td>
+      ${spCols.map(sp=>`<td style="text-align:center">${(matrix[key][sp]||0)>0?`<span class="sp-dot has">${matrix[key][sp]}</span>`:`<span class="sp-dot none">·</span>`}</td>`).join('')}</tr>`;
+  }).join('');
+  const totRow=spCols.map(sp=>`<td style="text-align:center;font-weight:700;color:${(colTotals[sp]||0)>3?'#856404':(colTotals[sp]||0)>1?'var(--navy3)':'var(--text3)'}">${colTotals[sp]||'-'}</td>`).join('');
+  document.getElementById('detail').innerHTML=`<div><div class="sec">
+    <div class="sec-head"><div class="sec-icon">📗</div><div class="sec-title">수만프 연계 현황 — ${currentGrade}</div></div>
+    <div class="sec-body">
+      <div style="margin-bottom:16px"><div style="font-size:12px;color:var(--text3);margin-bottom:8px">가장 많이 연계된 회차</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${topSp.map(sp=>`<span style="background:#fff3cd;color:#856404;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600">📗${sp} (${colTotals[sp]}문항)</span>`).join('')}</div></div>
+      <div class="sp-matrix-wrap"><table class="sp-matrix">
+        <thead><tr><th>학교</th><th style="text-align:center">연계 합계</th>${spCols.map(sp=>`<th style="text-align:center;min-width:60px">${sp}</th>`).join('')}</tr></thead>
+        <tbody>${rows}
+          <tr style="background:#f0f4f8;font-weight:700"><td>합계</td><td style="text-align:center">${sorted.reduce((s,k)=>s+spCols.reduce((ss,sp)=>ss+(matrix[k][sp]||0),0),0)}</td>${totRow}</tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>`;
+}
+
+/* ─── 단원별 필터 ─── */
+function renderUnitFilter() {
+  const keys=GRADE_SCHOOLS[currentGrade].map(s=>currentGrade+'_'+s).filter(k=>SCHOOL_DATA[k]);
+  const unitCount={};
+  keys.forEach(key=>SCHOOL_DATA[key].questions.forEach(q=>{unitCount[q.unit]=(unitCount[q.unit]||0)+1;}));
+  const units=Object.entries(unitCount).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  if(!activeUnit||!units.includes(activeUnit)) activeUnit=units[0];
+  const chips=units.map(u=>`<div class="unit-chip${u===activeUnit?' active':''}" onclick="selectUnit('${u.replace(/'/g,"\\'")}'">${u} <span style="font-size:10px;opacity:.7">(${unitCount[u]})</span></div>`).join('');
+  const qList=[];
+  keys.forEach(key=>{const d=SCHOOL_DATA[key];d.questions.filter(q=>q.unit===activeUnit).forEach(q=>qList.push({school:d.school,key,...q}));});
+  qList.sort((a,b)=>['상','중상','중','중하','하'].indexOf(a.diff)-['상','중상','중','중하','하'].indexOf(b.diff));
+  const cards=qList.map(q=>`<div class="unit-q-card">
+    <div class="unit-q-card-head"><span class="db diff-${q.diff}">${q.diff}</span><span style="font-size:11px;background:#e3f2fd;color:#1565c0;border-radius:6px;padding:2px 6px">${q.school}</span><span style="font-size:11px;color:var(--text3)">${q.num}번 · ${q.score}점</span>${q.sumanpeu&&q.sumanpeu!=='-'?`<span class="sp-b" style="margin-left:auto">📗${q.sumanpeu}</span>`:''}</div>
+    <div class="unit-q-card-body">${q.qType} — ${q.desc}</div>
+  </div>`).join('');
+  document.getElementById('detail').innerHTML=`<div><div class="sec">
+    <div class="sec-head"><div class="sec-icon">📚</div><div class="sec-title">단원별 문항 — ${currentGrade}</div></div>
+    <div class="sec-body"><div style="font-size:12px;color:var(--text3);margin-bottom:10px">단원을 선택하면 전체 학교의 해당 단원 문항을 난이도 순으로 모아 보여줍니다.</div>
+      <div class="unit-filter-wrap">${chips}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:12px">「${activeUnit}」 — ${qList.length}문항</div>
+      ${cards||'<div style="color:var(--text3)">해당 단원 문항이 없습니다.</div>'}
+    </div>
+  </div></div>`;
+}
+function selectUnit(u){activeUnit=u;renderUnitFilter();}
+
+/* ─── 난이도별 필터 ─── */
+function renderDiffFilter() {
+  const keys=GRADE_SCHOOLS[currentGrade].map(s=>currentGrade+'_'+s).filter(k=>SCHOOL_DATA[k]);
+  const diffs=['상','중상','중','중하','하'];
+  const diffCount={};
+  keys.forEach(key=>SCHOOL_DATA[key].questions.forEach(q=>{diffCount[q.diff]=(diffCount[q.diff]||0)+1;}));
+  const chips=diffs.map(d=>`<div class="diff-chip diff-${d}-chip${d===activeDiff?' active':''}" onclick="selectDiff('${d}')">${d} <span style="font-size:10px;opacity:.8">${diffCount[d]||0}</span></div>`).join('');
+  const qList=[];
+  keys.forEach(key=>{const d=SCHOOL_DATA[key];d.questions.filter(q=>q.diff===activeDiff).forEach(q=>qList.push({school:d.school,key,...q}));});
+  const bySchool={};
+  qList.forEach(q=>{if(!bySchool[q.key])bySchool[q.key]={school:q.school,questions:[]};bySchool[q.key].questions.push(q);});
+  const dcol={'상':'#9c27b0','중상':'#c62828','중':'#e65100','중하':'#1565c0','하':'#2e7d32'};
+  const sections=Object.values(bySchool).map(g=>`<div class="sec" style="margin-bottom:10px">
+    <div class="diff-section-head" style="border-left:3px solid ${dcol[activeDiff]};padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:700;color:var(--text3)">
+      ${g.school} · <span style="color:${dcol[activeDiff]}">${activeDiff}</span> ${g.questions.length}문항</div>
+    ${g.questions.map(q=>`<div class="diff-q-row">
+      <div style="text-align:center;font-weight:700;color:var(--text3)">${q.num}</div>
+      <div style="font-size:11px;color:var(--text2)">${q.unit}</div>
+      <div style="font-size:12.5px">${q.desc}</div>
+      <div style="font-size:11px">${q.qType}</div>
+      <div>${q.sumanpeu&&q.sumanpeu!=='-'?`<span class="sp-b" style="font-size:10px">📗${q.sumanpeu.replace('수만프 ','').replace(' 유사','')}</span>`:''}</div>
+    </div>`).join('')}
+  </div>`).join('');
+  document.getElementById('detail').innerHTML=`<div>
+    <div class="sec" style="margin-bottom:16px">
+      <div class="sec-head"><div class="sec-icon">⭐</div><div class="sec-title">난이도별 문항 — ${currentGrade}</div></div>
+      <div class="sec-body"><div style="font-size:12px;color:var(--text3);margin-bottom:12px">난이도를 선택하면 전체 학교의 해당 난이도 문항을 학교별로 묶어 보여줍니다.</div>
+        <div class="diff-filter-wrap">${chips}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2)">「${activeDiff}」 — 총 ${qList.length}문항 · ${Object.keys(bySchool).length}개 학교</div>
+      </div>
+    </div>
+    ${sections||'<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center;color:var(--text3)">해당 난이도 문항이 없습니다.</div>'}
+  </div>`;
+}
+function selectDiff(d){activeDiff=d;renderDiffFilter();}
+
+/* ─── MOBILE UX ─── */
+function isMobile(){return window.innerWidth<=900;}
+function openMobileSidebar(){
+  document.getElementById('sidebar').classList.add('mobile-open');
+  document.getElementById('mobile-overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  document.querySelectorAll('.mobile-toolbar button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('mtb-list').classList.add('active');
+}
+function closeMobileSidebar(){
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('mobile-overlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+function mobileSwitchFeature(f){
+  closeMobileSidebar();setFeature(f);
+  document.querySelectorAll('.mobile-toolbar button').forEach(b=>b.classList.remove('active'));
+  const map={overview:'mtb-overview',sumanpeu:'mtb-sumanpeu',unit:'mtb-unit',diff:'mtb-diff'};
+  if(map[f]) document.getElementById(map[f]).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ─── DIFFICULTY EDIT ─── */
+const diffOverrides={};
+let editModeActive=false;
+
+function toggleEditMode(){
+  editModeActive=!editModeActive;
+  const bar=document.getElementById('edit-mode-bar');
+  const btn=document.getElementById('edit-toggle-btn');
+  const sec=document.getElementById('q-table-sec');
+  if(editModeActive){
+    if(bar)bar.style.display='flex';
+    if(btn){btn.style.background='#b8860b';btn.textContent='✅ 수정 모드 ON';}
+    if(sec)sec.classList.add('edit-mode-on');
+  } else {
+    if(bar)bar.style.display='none';
+    if(btn){btn.style.background='var(--navy)';btn.textContent='✏️ 난이도 수정';}
+    if(sec)sec.classList.remove('edit-mode-on');
+    closeDiffPopup();
+  }
+}
+function onDiffClick(btnEl){
+  if(!editModeActive)return;
+  showDiffPopup(btnEl,btnEl.getAttribute('data-ek'),btnEl.getAttribute('data-cur'));
+}
+function showDiffPopup(btnEl,ek,cur){
+  closeDiffPopup();
+  const OPTS=['하','중하','중','중상','상'];
+  const COL={하:'#4caf50',중하:'#8bc34a',중:'#ff9800',중상:'#f44336',상:'#9c27b0'};
+  const BG={하:'#e8f5e9',중하:'#e3f2fd',중:'#fff3e0',중상:'#fce4ec',상:'#ede7f6'};
+  const TX={하:'#2e7d32',중하:'#1565c0',중:'#e65100',중상:'#c62828',상:'#6a1b9a'};
+  const pop=document.createElement('div');
+  pop.id='diff-popup';
+  pop.style.cssText='position:fixed;z-index:9999;background:#fff;border:1.5px solid #ddd;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.2);padding:10px;min-width:120px;';
+  const ttl=document.createElement('div');
+  ttl.style.cssText='font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;padding-bottom:8px;border-bottom:1px solid #eee;margin-bottom:6px;';
+  ttl.textContent='난이도 선택';pop.appendChild(ttl);
+  OPTS.forEach(opt=>{
+    const b=document.createElement('button');
+    b.style.cssText='display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;background:'+(opt===cur?BG[opt]:'transparent')+';color:'+(opt===cur?TX[opt]:'#333')+';';
+    b.onmouseenter=()=>{if(opt!==cur)b.style.background='#f5f5f5';};
+    b.onmouseleave=()=>{if(opt!==cur)b.style.background='transparent';};
+    const dot=document.createElement('span');
+    dot.style.cssText='width:10px;height:10px;border-radius:50%;background:'+COL[opt]+';flex-shrink:0;display:inline-block;';
+    b.appendChild(dot);b.appendChild(document.createTextNode(opt));
+    if(opt===cur){const tag=document.createElement('span');tag.style.cssText='margin-left:auto;font-size:10px;color:#aaa;';tag.textContent='현재';b.appendChild(tag);}
+    b.onclick=ev=>{ev.stopPropagation();applyDiff(ek,opt,btnEl);closeDiffPopup();};
+    pop.appendChild(b);
+  });
+  const r=btnEl.getBoundingClientRect();
+  const left=Math.min(r.left,window.innerWidth-145);
+  const topB=r.bottom+4,topA=r.top-190;
+  pop.style.left=left+'px';pop.style.top=(topB+190>window.innerHeight?topA:topB)+'px';
+  document.body.appendChild(pop);
+  setTimeout(()=>document.addEventListener('click',closeDiffPopup,{once:true}),0);
+}
+function closeDiffPopup(){const p=document.getElementById('diff-popup');if(p)p.remove();}
+function applyDiff(ek,newDiff,btnEl){
+  diffOverrides[ek]=newDiff;
+  const parts=ek.split('__');
+  const schoolKey=parts.slice(0,-1).join('__');
+  const qi=parseInt(parts[parts.length-1]);
+  const d=SCHOOL_DATA[schoolKey];if(!d)return;
+  const orig=d.questions[qi]?.diff;
+  const isEdited=newDiff!==orig;
+  if(btnEl){
+    btnEl.className='diff-edit-btn db diff-'+newDiff+(isEdited?' diff-edited':'');
+    btnEl.setAttribute('data-cur',newDiff);
+    btnEl.textContent=newDiff+(isEdited?' ✏️':'');
+  }
+  const counts={하:0,중하:0,중:0,중상:0,상:0};
+  d.questions.forEach((q,i)=>{const e2=schoolKey+'__'+i;const eff=diffOverrides[e2]||q.diff;if(eff in counts)counts[eff]++;});
+  const mxD=Math.max(...Object.values(counts),1);
+  const col={하:'#4caf50',중하:'#8bc34a',중:'#ff9800',중상:'#f44336',상:'#9c27b0'};
+  document.querySelectorAll('.bar-row').forEach(row=>{
+    const lbl=row.querySelector('.bar-lbl');if(!lbl||!(lbl.textContent in counts))return;
+    const lb=lbl.textContent,cnt=counts[lb];
+    const fill=row.querySelector('.bar-fill'),cntEl=row.querySelector('.bar-cnt');
+    if(fill){fill.style.width=Math.round(cnt/mxD*100)+'%';fill.style.background=col[lb];fill.textContent=cnt||'';}
+    if(cntEl)cntEl.textContent=cnt+'문항';
+  });
+  const edited=d.questions.filter((_,i)=>{const e2=schoolKey+'__'+i;return diffOverrides[e2]&&diffOverrides[e2]!==d.questions[i].diff;}).length;
+  const badge=document.getElementById('edit-count-badge');
+  if(badge){badge.style.display=edited?'inline-block':'none';badge.textContent=edited+'개 수정됨';}
+}
+function resetAllEdits(){
+  const sec=document.getElementById('q-table-sec');
+  const schoolKey=sec?sec.getAttribute('data-school-key'):null;
+  if(!schoolKey)return;
+  if(!confirm('이 학교의 모든 난이도 수정을 초기화하시겠습니까?'))return;
+  const d=SCHOOL_DATA[schoolKey];if(!d)return;
+  d.questions.forEach((_,i)=>delete diffOverrides[schoolKey+'__'+i]);
+  editModeActive=false;renderDetail(d);
+}
+function copyEdits(){
+  const sec=document.getElementById('q-table-sec');
+  const schoolKey=sec?sec.getAttribute('data-school-key'):null;
+  if(!schoolKey)return;
+  const d=SCHOOL_DATA[schoolKey];if(!d)return;
+  const list=d.questions.map((q,i)=>{const e=schoolKey+'__'+i;return diffOverrides[e]&&diffOverrides[e]!==q.diff?q.num+'번: '+q.diff+' → '+diffOverrides[e]:null;}).filter(Boolean);
+  if(!list.length){alert('수정된 항목이 없습니다.');return;}
+  const text='['+d.school+' '+d.grade+' 난이도 수정]\n'+list.join('\n');
+  navigator.clipboard.writeText(text).then(()=>alert('복사됐습니다!\n\n'+text)).catch(()=>prompt('복사하세요:',text));
+}
+
+/* ─── INIT ─── */
+renderSidebar();
+renderWelcome();
+
+
+</script>
+</body>
+</html>
